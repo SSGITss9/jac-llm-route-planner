@@ -1,5 +1,7 @@
 # jac-llm-route-planner: shortest paths on real city maps, explained by local LLMs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24971312.svg)](https://doi.org/10.5281/zenodo.24971312)
+
 A local workbench for shortest-path and multi-stop routing on OpenStreetMap road networks, with a
 "talking" layer: a small local language model reads a typed request ("start from Ciqikou, visit
 Chaotianmen and Hong Ya Dong, last stop Guanyinqiao"), the planner computes the route, and the model
@@ -168,9 +170,13 @@ If you use this code or its results, please cite it (GitHub's "Cite this reposit
   year    = {2026},
   version = {0.1.0},
   license = {MIT},
+  doi     = {10.5281/zenodo.24971312},
   url     = {https://github.com/SSGITss9/jac-llm-route-planner}
 }
 ```
+
+The DOI above always points to the latest version. To cite exactly v0.1.0, use
+[10.5281/zenodo.24971313](https://doi.org/10.5281/zenodo.24971313).
 
 Please also cite the work it builds on, where relevant:
 

@@ -6,6 +6,14 @@ authors:
   - family-names: Sonwalkar
     given-names: Subodh
 version: 0.1.0
+doi: 10.5281/zenodo.24971312
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24971312
+    description: "All versions (resolves to the latest release)"
+  - type: doi
+    value: 10.5281/zenodo.24971313
+    description: "Version 0.1.0"
 date-released: 2026-12-08
 license: MIT
 repository-code: "https://github.com/SSGITss9/jac-llm-route-planner"
