@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "jac-llm-route-planner: shortest paths on real city maps, explained by local LLMs"
+type: software
+authors:
+  - family-names: Sonwalkar
+    given-names: Subodh
+version: 0.1.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/SSGITss9/jac-llm-route-planner"
+abstract: >-
+  A local workbench for shortest-path and multi-stop routing on OpenStreetMap road networks.
+  A local language model parses typed requests and explains computed routes; every number,
+  road name and stop order in an explanation is checked against the planner's own figures.
+  Includes road-routing benchmarks on four cities, a multi-stop study on LaDe courier
+  deliveries and an evaluation of an LLM algorithm advisor against measured ground truth.
+keywords:
+  - shortest path
+  - contraction hierarchies
+  - vehicle routing
+  - OpenStreetMap
+  - large language models
+  - Jac

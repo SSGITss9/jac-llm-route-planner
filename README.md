@@ -158,4 +158,25 @@ the code under his direction. Every result in this README was run and checked on
 
 ## Citation
 
-<to be added>
+If you use this code or its results, please cite it (GitHub's "Cite this repository" button reads
+`CITATION.cff`):
+
+```bibtex
+@software{sonwalkar_2026_jac_llm_route_planner,
+  author  = {Sonwalkar, Subodh},
+  title   = {jac-llm-route-planner: shortest paths on real city maps, explained by local LLMs},
+  year    = {2026},
+  version = {0.1.0},
+  license = {MIT},
+  url     = {https://github.com/SSGITss9/jac-llm-route-planner}
+}
+```
+
+Please also cite the work it builds on, where relevant:
+
+- Boeing, G. (2025). Modeling and analyzing urban networks and amenities with OSMnx. *Geographical Analysis*, 57(4).
+- Wu, L., et al. (2024). LaDe: The first comprehensive last-mile express dataset from industry. *KDD 2024*.
+- Geisberger, R., Sanders, P., Schultes, D., and Delling, D. (2008). Contraction hierarchies: Faster and simpler hierarchical routing in road networks. *WEA 2008*.
+- Duan, R., et al. (2025). Breaking the sorting barrier for directed single-source shortest paths. arXiv:2504.17033.
+- Khamis, A. (2024). *Optimization Algorithms: AI techniques for design, planning, and control problems*. Manning.
+- OpenStreetMap contributors. Map data under the Open Database License (ODbL).
