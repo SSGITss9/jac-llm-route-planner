@@ -247,3 +247,11 @@ def test_static_file_path_traversal_refused():
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_map_paths_cannot_leave_their_folder():
+    with pytest.raises(ValueError):
+        map_service._inside(map_service.MAPS_DIR, "../workbench.py")
+    with pytest.raises(ValueError):
+        map_service.get_city("../etc")
+    assert map_service._inside(map_service.MAPS_DIR, "x.graphml").name == "x.graphml"

@@ -8,6 +8,7 @@ nearest-node snapping, and multi-algorithm route computation.
 from __future__ import annotations
 
 import json
+import os
 import math
 import pickle
 import re
@@ -151,8 +152,8 @@ class CityData:
             if weight not in self.ch_indices:
                 # Shared on-disk cache with routes/lade_study.py: <city>.ch_<weight>.pkl,
                 # used only if newer than the graph file (rebuilt otherwise).
-                graph_file = MAPS_DIR / f"{self.key}.graphml"
-                cache = MAPS_DIR / f"{self.key}.ch_{weight}.pkl"
+                graph_file = _inside(MAPS_DIR, f"{self.key}.graphml")
+                cache = _inside(MAPS_DIR, f"{self.key}.ch_{'length' if weight == 'length' else 'travel_time'}.pkl")
                 if cache.exists() and graph_file.exists() and cache.stat().st_mtime > graph_file.stat().st_mtime:
                     with open(cache, "rb") as f:
                         self.ch_indices[weight] = pickle.load(f)
@@ -173,6 +174,15 @@ class CityData:
             return self.digraphs[weight]
 
 
+def _inside(base: Path, name: str) -> Path:
+    """base/name, refused unless it stays inside base (map names and weights come from HTTP)."""
+    root = os.path.realpath(base)
+    full = os.path.realpath(os.path.join(root, name))
+    if not full.startswith(root + os.sep):
+        raise ValueError(f"Refused path '{name}'")
+    return Path(full)
+
+
 _CACHE: OrderedDict[str, CityData] = OrderedDict()
 _CACHE_LOCK = threading.Lock()
 MAX_CACHED_CITIES = 2
@@ -188,10 +198,10 @@ def get_city(key: str) -> CityData:
             _CACHE.move_to_end(key)
             return _CACHE[key]
 
-        graphml_path = MAPS_DIR / f"{key}.graphml"
-        gaz_path = MAPS_DIR / f"{key}.gazetteer.json"
-        meta_path = MAPS_DIR / f"{key}.meta.json"
-        names_en_path = MAPS_DIR / f"{key}.names_en.json"
+        graphml_path = _inside(MAPS_DIR, f"{key}.graphml")
+        gaz_path = _inside(MAPS_DIR, f"{key}.gazetteer.json")
+        meta_path = _inside(MAPS_DIR, f"{key}.meta.json")
+        names_en_path = _inside(MAPS_DIR, f"{key}.names_en.json")
 
         if not graphml_path.exists():
             raise FileNotFoundError(f"Map graph for city '{key}' not found at {graphml_path}")
@@ -567,7 +577,10 @@ def _build_path_details(
 
 def _get_auto_method(city: str, weight: str) -> tuple[str, str]:
     """Determine best routing method from benchmark JSON if available, else default to CH."""
-    bench_file = RESULTS_DIR / f"road_{city}_{weight}.json"
+    try:
+        bench_file = _inside(RESULTS_DIR, f"road_{city}_{'length' if weight == 'length' else 'travel_time'}.json")
+    except ValueError:
+        return "ch", "default (no benchmark for this city/weight)"
     if not bench_file.exists():
         return "ch", "default (no benchmark for this city/weight)"
 

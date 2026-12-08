@@ -94,12 +94,12 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
             if ".." in rel or rel.startswith("/") or rel.startswith("\\"):
                 self.send_error(HTTPStatus.FORBIDDEN, "Forbidden")
                 return
-            target = (STATIC_DIR / rel).resolve()
-            try:
-                target.relative_to(STATIC_DIR.resolve())
-            except ValueError:
+            static_root = os.path.realpath(STATIC_DIR)
+            full = os.path.realpath(os.path.join(static_root, rel))
+            if not full.startswith(static_root + os.sep):
                 self.send_error(HTTPStatus.FORBIDDEN, "Forbidden")
                 return
+            target = Path(full)
             if not target.is_file():
                 self.send_error(HTTPStatus.NOT_FOUND, "Not Found")
                 return
@@ -115,7 +115,8 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
                 ".svg": "image/svg+xml",
                 ".ico": "image/x-icon",
             }
-            content_type = mime_types.get(target.suffix.lower(), mimetypes.guess_type(str(target))[0] or "application/octet-stream")
+            # Fixed header values only: nothing from the request reaches a response header.
+            content_type = mime_types.get(target.suffix.lower(), "application/octet-stream")
             data = target.read_bytes()
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", content_type)
@@ -139,9 +140,11 @@ class WorkbenchHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/source":
             qs = parse_qs(parsed.query)
             rel = qs.get("file", [""])[0]
-            if rel not in ALLOWED_SOURCE_FILES:
+            allowed = {name: name for name in ALLOWED_SOURCE_FILES}
+            if rel not in allowed:
                 self._send_json({"error": "File not in allowlist."}, status=HTTPStatus.BAD_REQUEST)
                 return
+            rel = allowed[rel]  # the constant from the allow-list, not the request string
             content = (ROOT_DIR / rel).read_text(encoding="utf-8")
             self._send_json({"file": rel, "content": content})
             return

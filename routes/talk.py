@@ -85,8 +85,12 @@ _TRIP_PATTERNS = [
 ]
 
 
+MAX_REQUEST_CHARS = 400
+
+
 def deterministic_parse(text: str, default_city: str = "") -> RouteRequest:
     """A rule-based parser: good enough for 'from A to B' phrasing, used when the model fails."""
+    text = text[:MAX_REQUEST_CHARS]  # bounds the cost of the backtracking trip patterns
     req = RouteRequest(city=detect_city(text) or default_city)
     t_low = text.lower()
     req.return_to_start = bool(re.search(r"\b(and (?:come )?back|round trip|return to (?:the )?start|back to (?:the )?start)\b", t_low))
