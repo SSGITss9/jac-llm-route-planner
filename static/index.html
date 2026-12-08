@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shortest-Path &amp; NetworkX PR Workbench</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .pill.link:hover { border-color: var(--accent); color: var(--accent); }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+    }
+
+    /* Tabs following modern-web-guidance */
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      gap: 0.25rem;
+    }
+    [role="tab"] {
+      position: relative;
+      flex: none;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+    }
+    [role="tab"]:hover { color: var(--text); }
+    [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+    [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .panel-card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    input, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #0f172a;
+      border: 0;
+      border-radius: 6px;
+      padding: 0.55rem 1rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    /* Accessible link defaults against dark backgrounds */
+    a, a:link {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    a:visited {
+      color: var(--accent-2);
+    }
+    a:hover, a:focus {
+      color: #bae6fd;
+    }
+
+    button.primary:disabled { opacity: 0.55; cursor: wait; }
+    button.secondary,
+    a.secondary,
+    a.secondary:link,
+    a.secondary:visited {
+      background: var(--surface-2);
+      color: #f8fafc !important;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.9rem;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    button.secondary:hover,
+    a.secondary:hover,
+    a.secondary:focus-visible {
+      background: #334155;
+      border-color: var(--accent);
+      color: var(--accent) !important;
+      text-decoration: none !important;
+    }
+
+    /* High-contrast distinct action buttons for PR links */
+    .pr-action-btn,
+    .pr-action-btn:link,
+    .pr-action-btn:visited {
+      background: #1e293b !important;
+      color: #38bdf8 !important; /* bright cyan text for high contrast */
+      border: 1px solid #0284c7 !important;
+      font-weight: 600;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease-in-out;
+    }
+    .pr-action-btn:hover,
+    .pr-action-btn:focus-visible {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #38bdf8 !important;
+      text-decoration: none !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .status-text {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Responsive table following modern-web-guidance */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(480px, 70vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+    }
+    caption {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-2);
+    }
+    th, td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+    .badge.fail { background: rgba(248, 113, 113, 0.16); color: var(--err); }
+
+    @container (width < 600px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin-block-end: 0.85rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-2);
+      }
+      td::before {
+        content: attr(data-label) ": ";
+        color: var(--muted);
+        font-weight: 600;
+      }
+    }
+
+    pre {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow: auto;
+      max-height: 460px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin: 0.75rem 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 78px;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      font-size: 0.82rem;
+    }
+    .bar-track {
+      background: var(--bg);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Shortest-Path &amp; NetworkX PR Workbench</h1>
+      <p>Local Benchmark Sandbox &bull; Jac + byLLM Advisor &bull; NetworkX Contribution Studio</p>
+    </div>
+    <div class="header-actions">
+      <span class="pill" id="env-pill">Checking environment...</span>
+      <a class="pill link" href="https://github.com/networkx/networkx/pulls" target="_blank" rel="noopener noreferrer">NetworkX GitHub PRs &#8599;</a>
+      <a class="pill link" href="https://networkx.org/documentation/latest/developer/contribute.html" target="_blank" rel="noopener noreferrer">Contributing Guide &#8599;</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="tablist" role="tablist" aria-label="Workbench sections">
+      <button type="button" role="tab" id="tab-bench" aria-selected="true">1. Benchmarks</button>
+      <button type="button" role="tab" id="tab-advisor" aria-selected="false">2. Jac + byLLM Advisor</button>
+      <button type="button" role="tab" id="tab-tests" aria-selected="false">3. Unit Tests (pytest)</button>
+      <button type="button" role="tab" id="tab-pr" aria-selected="false">4. NetworkX PR &amp; Package</button>
+      <button type="button" role="tab" id="tab-map" aria-selected="false">5. Route planner</button>
+    </div>
+
+    <!-- TAB 1: BENCHMARKS -->
+    <section role="tabpanel" id="panel-bench" aria-labelledby="tab-bench" tabindex="0">
+      <div class="panel-card">
+        <h2>Benchmark Configuration</h2>
+        <div class="controls-grid">
+          <label>
+            Graph Sizes (comma-separated N)
+            <input id="bench-sizes" type="text" value="100, 300, 600" />
+          </label>
+          <label>
+            Timed repeats per algorithm (median reported)
+            <input id="bench-repeats" type="number" min="1" max="30" value="7" />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="primary" id="run-bench-btn">Run Benchmarks</button>
+          <span class="status-text" id="bench-status">Showing latest saved results (if available).</span>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Largest-N Runtime Comparison (ms)</h2>
+        <div id="bench-bars"></div>
+      </div>
+
+      <div class="panel-card">
+        <div tabindex="0" role="region" aria-labelledby="bench-table-caption" class="table-wrapper">
+          <table>
+            <caption id="bench-table-caption">Empirical Shortest-Path Benchmark Results (Grid, Erdős–Rényi, Scale-Free)</caption>
+            <thead>
+              <tr>
+                <th>Topology</th>
+                <th>N</th>
+                <th>M</th>
+                <th>Algorithm</th>
+                <th>Median time (ms)</th>
+                <th>IQR (ms)</th>
+                <th>Peak Mem (KB)</th>
+                <th>Optimal</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: JAC + BYLLM ADVISOR -->
+    <section role="tabpanel" id="panel-advisor" aria-labelledby="tab-advisor" hidden>
+      <div class="panel-card">
+        <h2>Jac + byLLM Topology Advisor</h2>
+        <div class="controls-grid">
+          <label>
+            LLM Backend
+            <select id="advisor-backend">
+              <option value="ollama">Ollama (Local — no API key)</option>
+              <option value="lmstudio">LM Studio (Local OpenAI-compatible)</option>
+              <option value="gemini">Google Gemini API</option>
+              <option value="local">Deterministic Only (No LLM)</option>
+            </select>
+          </label>
+          <label>
+            Model Name (provider/model, e.g. gemini/gemini-3.8-flash)
+            <input id="advisor-model" type="text" value="ollama_chat/deepseek-r1:8b" />
+          </label>
+          <label id="api-base-wrap" hidden>
+            API Base URL
+            <input id="advisor-api-base" type="text" value="http://localhost:1234/v1" />
+          </label>
+          <label id="api-key-wrap" hidden>
+            API Key (used in-memory only, never saved)
+            <input id="advisor-api-key" type="password" placeholder="GEMINI_API_KEY or local" autocomplete="off" />
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="primary" id="run-advisor-btn">Run Jac Advisor</button>
+          <span class="status-text" id="advisor-status"></span>
+        </div>
+        <pre id="advisor-output">Click "Run Jac Advisor" to analyze benchmark_results.json via Jac OSP + byLLM.</pre>
+      </div>
+    </section>
+
+    <!-- TAB 3: UNIT TESTS -->
+    <section role="tabpanel" id="panel-tests" aria-labelledby="tab-tests" hidden>
+      <div class="panel-card">
+        <h2>Pytest Verification Suite</h2>
+        <div class="btn-row">
+          <button type="button" class="primary" id="run-tests-btn">Run pytest Suite</button>
+          <span class="status-text" id="tests-status">Verifies SMA*, KSSP_LL_Heap, and BMSSP against NetworkX baselines.</span>
+        </div>
+        <pre id="tests-output">Click "Run pytest Suite" to execute tests/test_algorithms.py.</pre>
+      </div>
+    </section>
+
+    <!-- TAB 4: NETWORKX PR & PACKAGE -->
+    <section role="tabpanel" id="panel-pr" aria-labelledby="tab-pr" hidden>
+      <div class="panel-card">
+        <h2>NetworkX Contribution Package &amp; GitHub PR Links</h2>
+        <p class="status-text">Inspect the PR-ready modules, download the contribution bundle, or open a pull request on NetworkX.</p>
+        <div class="btn-row" style="margin-top:0.75rem;">
+          <a class="secondary pr-action-btn" href="/api/download-pr" download="networkx_shortest_path_pr.zip">Download PR Bundle (.zip)</a>
+          <a class="secondary pr-action-btn" href="https://github.com/networkx/networkx/compare" target="_blank" rel="noopener noreferrer">Open Compare / Create PR on GitHub &#8599;</a>
+          <a class="secondary pr-action-btn" href="https://github.com/networkx/networkx/pulls" target="_blank" rel="noopener noreferrer">View NetworkX PRs &#8599;</a>
+        </div>
+        <ul class="checklist">
+          <li>&#9989; <code>nx_extensions/kssp_ll_heap.py</code> &rarr; target: <code>networkx/algorithms/simple_paths.py</code></li>
+          <li>&#9989; <code>nx_extensions/sma_star.py</code> &rarr; target: <code>networkx/algorithms/shortest_paths/astar.py</code></li>
+          <li>&#9989; <code>nx_extensions/bmssp.py</code> &rarr; research prototype (arXiv:2504.17033v2)</li>
+          <li>&#128221; Before upstreaming: add <code>@nx._dispatchable(edge_attrs="weight")</code> and MultiGraph tests.</li>
+        </ul>
+      </div>
+
+      <div class="panel-card">
+        <h2>Source Inspector</h2>
+        <div class="btn-row">
+          <select id="source-select" aria-label="Select source file">
+            <option value="nx_extensions/kssp_ll_heap.py">nx_extensions/kssp_ll_heap.py</option>
+            <option value="nx_extensions/sma_star.py">nx_extensions/sma_star.py</option>
+            <option value="nx_extensions/bmssp.py">nx_extensions/bmssp.py</option>
+            <option value="advisor.jac">advisor.jac</option>
+            <option value="benchmark.py">benchmark.py</option>
+            <option value="tests/test_algorithms.py">tests/test_algorithms.py</option>
+          </select>
+          <button type="button" class="secondary" id="load-source-btn">Load File</button>
+        </div>
+        <pre id="source-output">Select a file to inspect its implementation.</pre>
+      </div>
+    </section>
+
+    <!-- TAB 5: ROUTE PLANNER -->
+    <section role="tabpanel" id="panel-map" aria-labelledby="tab-map" hidden>
+      <iframe src="/map" title="Route Planner" style="width: 100%; height: 85vh; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);"></iframe>
+    </section>
+  </main>
+
+  <script>
+    // Accessible tabs
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function selectTab(tab) {
+      tabs.forEach((t, idx) => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        panels[idx].hidden = !active;
+        if (active) panels[idx].setAttribute('tabindex', '0');
+        else panels[idx].removeAttribute('tabindex');
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          const next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          selectTab(next);
+        } else if (e.key === 'ArrowLeft') {
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          selectTab(prev);
+        }
+      });
+    });
+
+    // Environment info + initial benchmark results
+    async function init() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        document.getElementById('env-pill').textContent =
+          `Python ${data.python} • NetworkX ${data.networkx} • Jac ${data.jac}`;
+        if (data.latest_benchmark) {
+          renderBenchmarks(data.latest_benchmark);
+        }
+      } catch (e) {
+        document.getElementById('env-pill').textContent = 'Workbench offline';
+      }
+    }
+
+    function renderBenchmarks(payload) {
+      const tbody = document.getElementById('bench-tbody');
+      const bars = document.getElementById('bench-bars');
+      tbody.innerHTML = '';
+      bars.innerHTML = '';
+
+      const records = payload.records || [];
+      for (const r of records) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <th>${r.topology}</th>
+          <td data-label="N">${r.nodes}</td>
+          <td data-label="M">${r.edges}</td>
+          <td data-label="Algorithm">${r.algorithm}</td>
+          <td data-label="Median time (ms)">${Number(r.time_ms).toFixed(3)}</td>
+          <td data-label="IQR (ms)">${r.time_iqr_ms == null ? '—' : Number(r.time_iqr_ms).toFixed(3)}</td>
+          <td data-label="Peak Mem (KB)">${Number(r.peak_mem_kb).toFixed(2)}</td>
+          <td data-label="Optimal"><span class="badge ${r.optimal ? 'ok' : 'fail'}">${r.optimal ? 'True' : 'False'}</span></td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      if (records.length) {
+        const maxN = Math.max(...records.map(r => r.nodes));
+        const largest = records.filter(r => r.nodes >= maxN * 0.9);
+        const maxTime = Math.max(...largest.map(r => r.time_ms), 1);
+        for (const r of largest) {
+          const pct = Math.max(2, (r.time_ms / maxTime) * 100);
+          const row = document.createElement('div');
+          row.className = 'bar-row';
+          row.innerHTML = `
+            <span>${r.topology} • ${r.algorithm.split(' ')[0]}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <span>${Number(r.time_ms).toFixed(2)} ms</span>
+          `;
+          bars.appendChild(row);
+        }
+      }
+    }
+
+    document.getElementById('run-bench-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('run-bench-btn');
+      const status = document.getElementById('bench-status');
+      btn.disabled = true;
+      status.textContent = 'Running NetworkX benchmarks...';
+      try {
+        const sizes = document.getElementById('bench-sizes').value;
+        const res = await fetch('/api/benchmark', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sizes, repeats: Number(document.getElementById('bench-repeats').value) || 7 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Benchmark failed');
+        renderBenchmarks(data);
+        status.textContent = `Completed (${data.records.length} measurements).`;
+      } catch (e) {
+        status.textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Advisor backend selector
+    const backendSel = document.getElementById('advisor-backend');
+    const modelInput = document.getElementById('advisor-model');
+    const baseWrap = document.getElementById('api-base-wrap');
+    const keyWrap = document.getElementById('api-key-wrap');
+
+    backendSel.addEventListener('change', () => {
+      const v = backendSel.value;
+      baseWrap.hidden = v !== 'lmstudio';
+      keyWrap.hidden = v !== 'gemini' && v !== 'lmstudio';
+      if (v === 'ollama') modelInput.value = 'ollama_chat/deepseek-r1:8b';
+      else if (v === 'lmstudio') modelInput.value = 'openai/qwen/qwen3.8-27b';
+      else if (v === 'gemini') modelInput.value = 'gemini/gemini-3.5-flash';
+      else modelInput.value = 'deterministic';
+    });
+
+    document.getElementById('run-advisor-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('run-advisor-btn');
+      const status = document.getElementById('advisor-status');
+      const out = document.getElementById('advisor-output');
+      btn.disabled = true;
+      status.textContent = 'Running Jac + byLLM advisor...';
+      try {
+        const res = await fetch('/api/advisor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            backend: backendSel.value,
+            model: modelInput.value.trim(),
+            api_base: document.getElementById('advisor-api-base').value.trim(),
+            api_key: document.getElementById('advisor-api-key').value.trim()
+          })
+        });
+        const data = await res.json();
+        out.textContent = data.output || data.error || 'No output.';
+        status.textContent = data.returncode === 0 ? 'Advisor finished (exit 0).' : `Exit ${data.returncode}`;
+      } catch (e) {
+        status.textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Pytest runner
+    document.getElementById('run-tests-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('run-tests-btn');
+      const status = document.getElementById('tests-status');
+      const out = document.getElementById('tests-output');
+      btn.disabled = true;
+      status.textContent = 'Running pytest...';
+      try {
+        const res = await fetch('/api/tests', { method: 'POST' });
+        const data = await res.json();
+        out.textContent = data.output || data.error || 'No output.';
+        status.textContent = data.returncode === 0 ? 'All tests passed!' : `Exit ${data.returncode}`;
+      } catch (e) {
+        status.textContent = 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Source viewer
+    async function loadSource() {
+      const file = document.getElementById('source-select').value;
+      const out = document.getElementById('source-output');
+      out.textContent = 'Loading...';
+      const res = await fetch('/api/source?file=' + encodeURIComponent(file));
+      const data = await res.json();
+      out.textContent = data.content || data.error || '';
+    }
+    document.getElementById('load-source-btn').addEventListener('click', loadSource);
+    document.getElementById('source-select').addEventListener('change', loadSource);
+
+    init();
+    loadSource();
+  </script>
+</body>
+</html>

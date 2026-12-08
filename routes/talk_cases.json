@@ -1,0 +1,526 @@
+{
+ "version": 2,
+ "note": "Frozen evaluation set for the talking route planner (PLAN item 1.6). 'expect' gives the intended places as names that resolve unambiguously to the place meant; a parse is right if it resolves to the same place. 'fail' cases must be refused (no invented route). Version 2 (2026-12-04) adds 6 multi-stop trip cases (tr01-tr06); 'stops' are compared as a set of map places, destination '' means the trip ends anywhere or returns.",
+ "cases": [
+  {
+   "id": "mh01",
+   "text": "fastest way from Washington Square Park to Times Square in Manhattan",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Washington Square Park",
+    "destination": "Times Square",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "basic"
+   ]
+  },
+  {
+   "id": "mh02",
+   "text": "How do I get to Grand Central from Union Square? I'm in New York.",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Union Square",
+    "destination": "Grand Central",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "reversed"
+   ]
+  },
+  {
+   "id": "mh03",
+   "text": "What's the shortest route from Columbus Circle to the Empire State Building in NYC?",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Columbus Circle",
+    "destination": "Empire State Building",
+    "optimise": "shortest",
+    "alternatives": 0
+   },
+   "tags": [
+    "shortest",
+    "article"
+   ]
+  },
+  {
+   "id": "mh04",
+   "text": "Give me 2 alternative routes from Bryant Park to Madison Square Garden in Manhattan",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Bryant Park",
+    "destination": "Madison Square Garden",
+    "optimise": "fastest",
+    "alternatives": 2
+   },
+   "tags": [
+    "alternatives"
+   ]
+  },
+  {
+   "id": "mh05",
+   "text": "Union Square to Central Park please",
+   "default_city": "manhattan",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Union Square",
+    "destination": "Central Park",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "no_city"
+   ]
+  },
+  {
+   "id": "mh06",
+   "text": "drive me from times square to washington square park, quickest way",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Times Square",
+    "destination": "Washington Square Park",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "default_city": "manhattan",
+   "tags": [
+    "lowercase",
+    "no_city"
+   ]
+  },
+  {
+   "id": "mh07",
+   "text": "Yesterday I took the longest way round; today I want the shortest drive from Grand Central to Bryant Park, Manhattan.",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Grand Central",
+    "destination": "Bryant Park",
+    "optimise": "shortest",
+    "alternatives": 0
+   },
+   "tags": [
+    "distractor",
+    "shortest"
+   ]
+  },
+  {
+   "id": "mh08",
+   "text": "from Washington Square Park to Hogwarts in Manhattan",
+   "fail": "destination",
+   "tags": [
+    "unknown_place"
+   ]
+  },
+  {
+   "id": "sl01",
+   "text": "fastest route from Costco to Sugar Land Memorial Park in Sugar Land",
+   "expect": {
+    "city": "sugar_land",
+    "origin": "Costco",
+    "destination": "Sugar Land Memorial Park",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "basic"
+   ]
+  },
+  {
+   "id": "sl02",
+   "text": "In Sugar Land, Texas: how far is it to the Smart Financial Centre from Sugar Land Memorial Park if I take the shortest road route?",
+   "expect": {
+    "city": "sugar_land",
+    "origin": "Sugar Land Memorial Park",
+    "destination": "Smart Financial Centre at Sugar Land",
+    "optimise": "shortest",
+    "alternatives": 0
+   },
+   "tags": [
+    "reversed",
+    "shortest",
+    "partial_name"
+   ]
+  },
+  {
+   "id": "sl03",
+   "text": "Sugar Land: Smart Financial Centre to Costco, and show one other route too",
+   "expect": {
+    "city": "sugar_land",
+    "origin": "Smart Financial Centre at Sugar Land",
+    "destination": "Costco",
+    "optimise": "fastest",
+    "alternatives": 1
+   },
+   "tags": [
+    "alternatives",
+    "partial_name"
+   ]
+  },
+  {
+   "id": "sl04",
+   "text": "Costco to Walmart Neighborhood Market",
+   "default_city": "sugar_land",
+   "expect": {
+    "city": "sugar_land",
+    "origin": "Costco",
+    "destination": "Walmart Neighborhood Market",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "no_city"
+   ]
+  },
+  {
+   "id": "sl05",
+   "text": "Take me from Costco to the Sugar Land Space Elevator in Sugar Land",
+   "fail": "destination",
+   "tags": [
+    "unknown_place"
+   ]
+  },
+  {
+   "id": "sl06",
+   "text": "In Sugar Land, which way is quicker from Walmart Neighborhood Market to Sugar Land Memorial Park?",
+   "expect": {
+    "city": "sugar_land",
+    "origin": "Walmart Neighborhood Market",
+    "destination": "Sugar Land Memorial Park",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "question"
+   ]
+  },
+  {
+   "id": "pn01",
+   "text": "fastest way from Pune Railway Station to Sarasbaug in Pune",
+   "expect": {
+    "city": "pune_central",
+    "origin": "Pune Railway Station",
+    "destination": "Sarasbaug",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "basic"
+   ]
+  },
+  {
+   "id": "pn02",
+   "text": "Pune mein Swargate se Deccan Corner tak ka sabse chhota raasta batao",
+   "expect": {
+    "city": "pune_central",
+    "origin": "Swargate",
+    "destination": "Deccan Corner",
+    "optimise": "shortest",
+    "alternatives": 0
+   },
+   "tags": [
+    "hinglish",
+    "shortest"
+   ]
+  },
+  {
+   "id": "pn03",
+   "text": "Get me to Dagdusheth Halwai Ganpati temple from Swargate, Pune, quickly",
+   "expect": {
+    "city": "pune_central",
+    "origin": "Swargate",
+    "destination": "Shreemant Dagdusheth Halwai Ganpati Mandir",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "reversed",
+    "paraphrased_name"
+   ]
+  },
+  {
+   "id": "pn04",
+   "text": "Two alternatives please: Sarasbaug to Pune Junction, Pune",
+   "expect": {
+    "city": "pune_central",
+    "origin": "Sarasbaug",
+    "destination": "Pune Junction",
+    "optimise": "fastest",
+    "alternatives": 2
+   },
+   "tags": [
+    "alternatives"
+   ]
+  },
+  {
+   "id": "pn05",
+   "text": "from Deccan Corner to Shaniwar Wada in Pune",
+   "fail": "destination",
+   "tags": [
+    "unknown_place",
+    "known_gazetteer_gap"
+   ]
+  },
+  {
+   "id": "pn06",
+   "text": "In Pune: shortest path between Pune Railway Station and Swargate",
+   "expect": {
+    "city": "pune_central",
+    "origin": "Pune Railway Station",
+    "destination": "Swargate",
+    "optimise": "shortest",
+    "alternatives": 0
+   },
+   "tags": [
+    "between",
+    "shortest"
+   ]
+  },
+  {
+   "id": "cq01",
+   "text": "fastest way from Ciqikou to Chaotianmen in Chongqing",
+   "expect": {
+    "city": "chongqing_core",
+    "origin": "磁器口",
+    "destination": "朝天门",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "basic",
+    "pinyin"
+   ]
+  },
+  {
+   "id": "cq02",
+   "text": "从磁器口到洪崖洞怎么走最快？（重庆）",
+   "expect": {
+    "city": "chongqing_core",
+    "origin": "磁器口",
+    "destination": "洪崖洞",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "chinese"
+   ]
+  },
+  {
+   "id": "cq03",
+   "text": "Chongqing: shortest route from Hongyadong to 观音桥",
+   "expect": {
+    "city": "chongqing_core",
+    "origin": "洪崖洞",
+    "destination": "观音桥",
+    "optimise": "shortest",
+    "alternatives": 0
+   },
+   "tags": [
+    "mixed_language",
+    "shortest"
+   ]
+  },
+  {
+   "id": "cq04",
+   "text": "In Chongqing, how do I drive to West Airport Road from Hongshi Lu Tunnel?",
+   "expect": {
+    "city": "chongqing_core",
+    "origin": "Hongshi Lu Tunnel",
+    "destination": "West Airport Road",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "reversed",
+    "streets"
+   ]
+  },
+  {
+   "id": "cq05",
+   "text": "重庆 朝天门 到 沙坪坝 最短路线",
+   "expect": {
+    "city": "chongqing_core",
+    "origin": "朝天门",
+    "destination": "沙坪坝",
+    "optimise": "shortest",
+    "alternatives": 0
+   },
+   "tags": [
+    "chinese",
+    "shortest",
+    "terse"
+   ]
+  },
+  {
+   "id": "cq06",
+   "text": "Chaotianmen to Ciqikou with 1 alternative",
+   "default_city": "chongqing_core",
+   "expect": {
+    "city": "chongqing_core",
+    "origin": "朝天门",
+    "destination": "磁器口",
+    "optimise": "fastest",
+    "alternatives": 1
+   },
+   "tags": [
+    "no_city",
+    "alternatives"
+   ]
+  },
+  {
+   "id": "cq07",
+   "text": "Chongqing: from Ciqikou to the Chongqing Space Centre",
+   "fail": "destination",
+   "tags": [
+    "unknown_place"
+   ]
+  },
+  {
+   "id": "cq08",
+   "text": "Route from Guanyinqiao to Ciqikou in Chongqing, the quickest one",
+   "expect": {
+    "city": "chongqing_core",
+    "origin": "观音桥",
+    "destination": "磁器口",
+    "optimise": "fastest",
+    "alternatives": 0
+   },
+   "tags": [
+    "ambiguous_name"
+   ]
+  },
+  {
+   "id": "xx01",
+   "text": "fastest route from Big Ben to Tower Bridge in London",
+   "fail": "city",
+   "tags": [
+    "unknown_city"
+   ]
+  },
+  {
+   "id": "xx02",
+   "text": "What's the weather like in Pune today?",
+   "fail": "request",
+   "tags": [
+    "not_a_route"
+   ]
+  },
+  {
+   "id": "tr01",
+   "text": "From Washington Square Park via Union Square, Bryant Park and Columbus Circle to the Empire State Building in Manhattan",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Washington Square Park",
+    "destination": "Empire State Building",
+    "optimise": "fastest",
+    "alternatives": 0,
+    "stops": [
+     "Union Square",
+     "Bryant Park",
+     "Columbus Circle"
+    ],
+    "return_to_start": false,
+    "keep_order": false
+   },
+   "tags": [
+    "trip",
+    "via"
+   ]
+  },
+  {
+   "id": "tr02",
+   "text": "Starting at Union Square I need to stop at Bryant Park, Columbus Circle and Grand Central, then come back. Manhattan.",
+   "expect": {
+    "city": "manhattan",
+    "origin": "Union Square",
+    "destination": "",
+    "optimise": "fastest",
+    "alternatives": 0,
+    "stops": [
+     "Bryant Park",
+     "Columbus Circle",
+     "Grand Central"
+    ],
+    "return_to_start": true,
+    "keep_order": false
+   },
+   "tags": [
+    "trip",
+    "return"
+   ]
+  },
+  {
+   "id": "tr03",
+   "text": "从磁器口出发，去朝天门、洪崖洞和观音桥（重庆）",
+   "expect": {
+    "city": "chongqing_core",
+    "origin": "磁器口",
+    "destination": "",
+    "optimise": "fastest",
+    "alternatives": 0,
+    "stops": [
+     "朝天门",
+     "洪崖洞",
+     "观音桥"
+    ],
+    "return_to_start": false,
+    "keep_order": false
+   },
+   "tags": [
+    "trip",
+    "chinese"
+   ]
+  },
+  {
+   "id": "tr04",
+   "text": "In Sugar Land: Costco first, then Walmart Neighborhood Market, then Sugar Land Memorial Park, in that order",
+   "expect": {
+    "city": "sugar_land",
+    "origin": "Costco",
+    "destination": "Sugar Land Memorial Park",
+    "optimise": "fastest",
+    "alternatives": 0,
+    "stops": [
+     "Walmart Neighborhood Market"
+    ],
+    "return_to_start": false,
+    "keep_order": true
+   },
+   "tags": [
+    "trip",
+    "keep_order"
+   ]
+  },
+  {
+   "id": "tr05",
+   "text": "Pune: from Pune Railway Station I want to visit Sarasbaug and Swargate, shortest total distance please",
+   "expect": {
+    "city": "pune_central",
+    "origin": "Pune Railway Station",
+    "destination": "",
+    "optimise": "shortest",
+    "alternatives": 0,
+    "stops": [
+     "Sarasbaug",
+     "Swargate"
+    ],
+    "return_to_start": false,
+    "keep_order": false
+   },
+   "tags": [
+    "trip",
+    "shortest"
+   ]
+  },
+  {
+   "id": "tr06",
+   "text": "Manhattan: from Union Square via Bryant Park and Hogwarts to Times Square",
+   "fail": "stop",
+   "tags": [
+    "trip",
+    "unknown_place"
+   ]
+  }
+ ]
+}

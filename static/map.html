@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Route Planner</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/static/map.css" />
+</head>
+<body>
+  <div class="planner-layout">
+    <!-- Sidebar with controls and results -->
+    <aside class="sidebar" aria-label="Route Planner Controls">
+      <header class="sidebar-header">
+        <h1>Route Planner</h1>
+        <p class="subtitle">Contraction Hierarchies &amp; Multi-Algorithm Router</p>
+      </header>
+
+      <div class="sidebar-content">
+        <!-- Natural-language Ask box above controls -->
+        <section class="ask-card" aria-label="Ask Route Planner">
+          <div class="form-group">
+            <label for="ask-input">Ask (Typed Request)</label>
+            <input type="text" id="ask-input" placeholder="e.g. fastest way from Washington Square Park to Times Square..." autocomplete="off" />
+          </div>
+          <div class="ask-controls-row">
+            <select id="ask-model-select" aria-label="Model for Ask" title="Model for Ask (not used by Find Route / Plan Trip)">
+              <option value="ollama_chat/gemma4:26b" selected>Gemma 26B Ollama (thinking off)</option>
+              <option value="openai/google/gemma-4-12b" data-api-base="http://127.0.0.1:1234/v1">Gemma 4 12B (LM Studio)</option>
+              <option value="">Rules only</option>
+            </select>
+            <button type="button" id="ask-btn" class="btn btn-primary ask-submit-btn">Ask</button>
+          </div>
+          <p class="ask-hint">The model reads your sentence; the planner then computes the route and fills in the form below. Find Route / Plan Trip use the form directly, with no model.</p>
+          <div id="ask-result" class="ask-result" hidden>
+            <p id="ask-explanation" class="ask-explanation"></p>
+            <div id="ask-meta" class="ask-meta"></div>
+            <div id="ask-errors" class="ask-errors" hidden></div>
+          </div>
+        </section>
+
+        <!-- City selection -->
+        <div class="form-group">
+          <label for="city-select">City Map</label>
+          <select id="city-select" aria-label="Select city map">
+            <option value="" disabled selected>Loading cities...</option>
+          </select>
+        </div>
+
+        <!-- Mode toggle: From/To vs Multi-stop Trip -->
+        <div class="form-group">
+          <label id="planner-mode-label">Mode</label>
+          <div class="mode-segmented" role="group" aria-labelledby="planner-mode-label">
+            <button type="button" id="mode-route-btn" class="mode-seg-btn" aria-pressed="true">From / To</button>
+            <button type="button" id="mode-trip-btn" class="mode-seg-btn" aria-pressed="false">Trip (Multi-stop)</button>
+          </div>
+        </div>
+
+        <!-- Waypoints (From/To mode) -->
+        <fieldset class="waypoints-fieldset" id="route-waypoints-fieldset">
+          <legend class="sr-only">Route Waypoints</legend>
+          
+          <div class="form-group waypoint-group">
+            <div class="waypoint-header">
+              <label for="from-input">From (Origin)</label>
+              <button type="button" class="btn-text" id="set-from-map-btn" title="Click on map to set origin">Map Click</button>
+            </div>
+            <div class="input-autocomplete-wrap">
+              <input type="text" id="from-input" placeholder="Search place, street, or intersection..." autocomplete="off" />
+              <ul class="suggestions-list" id="from-suggestions" role="listbox" hidden></ul>
+            </div>
+          </div>
+
+          <div class="swap-row">
+            <button type="button" id="swap-btn" class="btn-icon" title="Swap Origin and Destination" aria-label="Swap Origin and Destination">&#8645; Swap</button>
+          </div>
+
+          <div class="form-group waypoint-group">
+            <div class="waypoint-header">
+              <label for="to-input">To (Destination)</label>
+              <button type="button" class="btn-text" id="set-to-map-btn" title="Click on map to set destination">Map Click</button>
+            </div>
+            <div class="input-autocomplete-wrap">
+              <input type="text" id="to-input" placeholder="Search place, street, or intersection..." autocomplete="off" />
+              <ul class="suggestions-list" id="to-suggestions" role="listbox" hidden></ul>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Multi-stop Trip builder (Trip mode) -->
+        <fieldset class="waypoints-fieldset" id="trip-waypoints-fieldset" hidden>
+          <legend class="sr-only">Multi-Stop Trip Waypoints</legend>
+
+          <div class="form-group waypoint-group">
+            <div class="waypoint-header">
+              <label for="trip-stop-input">Add Stop (1st = Start)</label>
+              <button type="button" class="btn-text" id="add-trip-map-btn" title="Click on map to add a stop">Map Click</button>
+            </div>
+            <div class="input-autocomplete-wrap">
+              <input type="text" id="trip-stop-input" placeholder="Search place, street, or intersection..." autocomplete="off" />
+              <ul class="suggestions-list" id="trip-stop-suggestions" role="listbox" hidden></ul>
+            </div>
+          </div>
+
+          <ol id="trip-stops-list" class="trip-stops-list" aria-label="Ordered list of trip stops"></ol>
+          <p id="trip-stops-empty" class="trip-stops-empty">Add at least 2 stops. Drag handles to reorder; stop 1 is the start.</p>
+
+          <div class="trip-options-row">
+            <div class="form-group">
+              <label for="trip-mode-select">Trip End</label>
+              <select id="trip-mode-select" aria-label="Trip ending mode">
+                <option value="open">End anywhere</option>
+                <option value="return">Return to start</option>
+                <option value="fixed_end">Finish at last stop</option>
+              </select>
+            </div>
+            <label class="checkbox-label" for="trip-keep-order">
+              <input type="checkbox" id="trip-keep-order" />
+              <span>Keep my order</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Routing Options -->
+        <div class="options-grid">
+          <div class="form-group">
+            <label for="weight-select">Cost Metric</label>
+            <select id="weight-select" aria-label="Optimization metric">
+              <option value="length">Distance (shortest)</option>
+              <option value="travel_time">Travel Time (fastest)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="method-option-group">
+            <label for="method-select">Algorithm</label>
+            <select id="method-select" aria-label="Routing algorithm">
+              <option value="auto">Auto (fastest)</option>
+              <option value="ch">Contraction Hierarchies</option>
+              <option value="astar">A* Search</option>
+              <option value="bidirectional">Bidirectional Dijkstra</option>
+              <option value="dijkstra">Dijkstra</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="alt-option-group">
+            <label for="alt-select">Alternatives</label>
+            <select id="alt-select" aria-label="Number of alternative routes">
+              <option value="0">0 (optimal only)</option>
+              <option value="1">1 alternative</option>
+              <option value="2">2 alternatives</option>
+              <option value="3">3 alternatives</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="basemap-toggle">Basemap</label>
+            <select id="basemap-toggle" aria-label="Basemap style">
+              <option value="osm">OpenStreetMap</option>
+              <option value="none">No basemap (plain)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="action-buttons">
+          <button type="button" id="route-btn" class="btn btn-primary">Find Route</button>
+          <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+        </div>
+
+        <!-- Notification / Error / Warning banner -->
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <!-- Single-route Results section -->
+        <section id="results-section" class="results-section" aria-label="Route Results" hidden>
+          <h2 class="results-heading">Route Summary</h2>
+          
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Distance</span>
+              <span class="metric-value" id="res-distance">-</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Travel Time</span>
+              <span class="metric-value" id="res-time">-</span>
+              <span class="metric-subnote">free-flow estimate, not live traffic</span>
+            </div>
+          </div>
+
+          <div class="details-list">
+            <div class="detail-row">
+              <span class="detail-label">Algorithm Used</span>
+              <span class="detail-value" id="res-method">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Reason</span>
+              <span class="detail-value italic" id="res-reason">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Compute Time</span>
+              <span class="detail-value" id="res-compute">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Nodes Settled</span>
+              <span class="detail-value" id="res-settled">-</span>
+            </div>
+          </div>
+
+          <div id="warnings-container" class="warnings-container" hidden></div>
+
+          <div id="alternatives-summary" class="alternatives-summary" hidden>
+            <h3>Alternative Routes</h3>
+            <ul id="alternatives-list"></ul>
+          </div>
+
+          <div class="itinerary-section">
+            <h3>Turn-by-turn Roads</h3>
+            <ol id="roads-list" class="roads-list"></ol>
+          </div>
+        </section>
+
+        <!-- Multi-stop Trip Results section -->
+        <section id="trip-results-section" class="results-section" aria-label="Trip Results" hidden>
+          <h2 class="results-heading">Trip Summary</h2>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Total Distance</span>
+              <span class="metric-value" id="trip-res-distance">-</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Driving Time</span>
+              <span class="metric-value" id="trip-res-time">-</span>
+              <span class="metric-subnote">free-flow estimate, not live traffic</span>
+              <span class="metric-subnote">time at stops not included</span>
+            </div>
+          </div>
+
+          <div class="details-list">
+            <div class="detail-row" id="trip-saving-row" hidden>
+              <span class="detail-label">Saving vs Given Order</span>
+              <span class="detail-value trip-saving-val" id="trip-res-saving">-</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Stop Order Quality</span>
+              <span class="detail-value" id="trip-res-optimality">-</span>
+            </div>
+          </div>
+
+          <div class="trip-order-box">
+            <h3>Visiting Order</h3>
+            <ol id="trip-order-list" class="trip-order-list"></ol>
+          </div>
+
+          <div id="trip-warnings-container" class="warnings-container" hidden></div>
+
+          <div class="itinerary-section">
+            <h3>Legs</h3>
+            <ol id="trip-legs-list" class="trip-legs-list"></ol>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Main map canvas -->
+    <main class="map-container" id="map-container">
+      <div id="map" class="map-view" tabindex="0" aria-label="Interactive Map"></div>
+      <div id="map-click-indicator" class="map-click-indicator" hidden>
+        Click on the map to set <span id="map-click-target">origin</span>
+        <button type="button" id="cancel-map-click" class="btn-cancel-click">&times;</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/map.js"></script>
+</body>
+</html>

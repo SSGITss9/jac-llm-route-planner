@@ -1,0 +1,17 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.jac/
+__jac_gen__/
+.DS_Store
+*.bak
+benchmark_results.json
+
+# Built locally by the scripts; never commit
+routes/maps/
+routes/tsp/data/lade/
+routes/results/*_days.csv
+routes/results/talk_last.json
+static/*_places_en.json

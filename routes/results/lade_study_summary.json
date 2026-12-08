@@ -1,0 +1,318 @@
+{
+ "study": "LaDe-D Chongqing: couriers' actual delivery order vs best order found, on OpenStreetMap roads",
+ "data_credit": "LaDe (Wu et al., KDD 2024), CC BY-NC 4.0; roads (c) OpenStreetMap contributors",
+ "parameters": {
+  "unit": "trip",
+  "max_gap_min": 30.0,
+  "routes": 300,
+  "min_stops": 6,
+  "max_stops": 25,
+  "max_snap_m": 250.0,
+  "confirm_m": 200.0,
+  "confirm_share": 0.8,
+  "time_limit": 0.5,
+  "seed": 7,
+  "graph": "routes/maps/chongqing_core.graphml",
+  "out_prefix": "lade_study"
+ },
+ "selection": {
+  "deliveries": 931351,
+  "courier_days": 70748,
+  "all_inside_map": 50104,
+  "stop_count_prefilter": 42417,
+  "confirmed_near_stop": 23155,
+  "snap_too_far": 180,
+  "stop_count_after_merge": 1678,
+  "studied": 300
+ },
+ "runtime_s": 1531.0,
+ "stops": {
+  "n": 300,
+  "mean": 9.87,
+  "p10": 6.0,
+  "p25": 7.0,
+  "median": 9.0,
+  "p75": 12.0,
+  "p90": 15.0
+ },
+ "minutes": {
+  "n": 300,
+  "mean": 133.85333333333332,
+  "p10": 73.9,
+  "p25": 93.0,
+  "median": 118.5,
+  "p75": 165.0,
+  "p90": 214.20000000000005
+ },
+ "median_snap_m": {
+  "n": 300,
+  "mean": 88.34833333333333,
+  "p10": 52.44,
+  "p25": 67.875,
+  "median": 85.8,
+  "p75": 106.125,
+  "p90": 128.35000000000002
+ },
+ "revisit_days_share": 0.5066666666666667,
+ "distance_m": {
+  "actual": {
+   "n": 300,
+   "mean": 10686.760199999999,
+   "p10": 3393.183,
+   "p25": 5705.6025,
+   "median": 8583.98,
+   "p75": 13649.74,
+   "p90": 19625.123
+  },
+  "best": {
+   "n": 300,
+   "mean": 6279.744533333333,
+   "p10": 2403.0370000000003,
+   "p25": 3809.7999999999997,
+   "median": 5526.365,
+   "p75": 8021.224999999999,
+   "p90": 10891.805000000006
+  },
+  "saving_pct": {
+   "n": 300,
+   "mean": 36.061213333333335,
+   "p10": 10.0038,
+   "p25": 23.854,
+   "median": 37.812,
+   "p75": 48.239999999999995,
+   "p90": 58.00430000000001
+  },
+  "share_days_saving_over_10pct": 0.9,
+  "share_days_courier_within_1pct": 0.04,
+  "exact_share": 0.8433333333333334,
+  "best_found_by": {
+   "held_karp": 253,
+   "simulated_annealing": 23,
+   "or_opt": 16,
+   "ortools": 5,
+   "nearest_neighbour": 1,
+   "ant_colony": 1,
+   "two_opt": 1
+  },
+  "solver_gap_pct": {
+   "held_karp": {
+    "n": 253,
+    "mean": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "share_matching_best": 1.0,
+    "median_s": 0.0
+   },
+   "nearest_neighbour": {
+    "n": 300,
+    "mean": 17.765596666666667,
+    "p10": 0.0,
+    "p25": 2.521,
+    "median": 12.733,
+    "p75": 23.9455,
+    "p90": 39.210300000000004,
+    "share_matching_best": 0.19666666666666666,
+    "median_s": 0.0
+   },
+   "two_opt": {
+    "n": 300,
+    "mean": 9.023583333333333,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 4.448,
+    "p75": 15.0075,
+    "p90": 25.1222,
+    "share_matching_best": 0.37333333333333335,
+    "median_s": 0.0
+   },
+   "or_opt": {
+    "n": 300,
+    "mean": 1.08288,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 3.870500000000001,
+    "share_matching_best": 0.78,
+    "median_s": 0.0
+   },
+   "simulated_annealing": {
+    "n": 300,
+    "mean": 0.08112000000000001,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "share_matching_best": 0.9633333333333334,
+    "median_s": 0.5
+   },
+   "genetic": {
+    "n": 300,
+    "mean": 0.7519033333333334,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.9361000000000069,
+    "share_matching_best": 0.8733333333333333,
+    "median_s": 0.5
+   },
+   "ant_colony": {
+    "n": 300,
+    "mean": 1.05242,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.1315,
+    "p90": 3.3150000000000044,
+    "share_matching_best": 0.7433333333333333,
+    "median_s": 0.5
+   },
+   "ortools": {
+    "n": 300,
+    "mean": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "share_matching_best": 1.0,
+    "median_s": 1.001
+   }
+  }
+ },
+ "travel_time_s": {
+  "actual": {
+   "n": 300,
+   "mean": 839.0043,
+   "p10": 304.069,
+   "p25": 476.1975,
+   "median": 694.155,
+   "p75": 1078.75,
+   "p90": 1501.601
+  },
+  "best": {
+   "n": 300,
+   "mean": 502.4098999999999,
+   "p10": 202.968,
+   "p25": 312.5975,
+   "median": 446.975,
+   "p75": 640.1724999999999,
+   "p90": 860.9770000000004
+  },
+  "saving_pct": {
+   "n": 300,
+   "mean": 35.56305666666667,
+   "p10": 11.630700000000003,
+   "p25": 25.3995,
+   "median": 37.0515,
+   "p75": 47.42275,
+   "p90": 55.6028
+  },
+  "share_days_saving_over_10pct": 0.9066666666666666,
+  "share_days_courier_within_1pct": 0.043333333333333335,
+  "exact_share": 0.8433333333333334,
+  "best_found_by": {
+   "held_karp": 253,
+   "simulated_annealing": 26,
+   "or_opt": 13,
+   "ortools": 5,
+   "two_opt": 2,
+   "genetic": 1
+  },
+  "solver_gap_pct": {
+   "held_karp": {
+    "n": 253,
+    "mean": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "share_matching_best": 1.0,
+    "median_s": 0.0
+   },
+   "nearest_neighbour": {
+    "n": 300,
+    "mean": 17.76958666666667,
+    "p10": 0.0,
+    "p25": 3.9040000000000004,
+    "median": 14.2095,
+    "p75": 26.99275,
+    "p90": 37.34900000000008,
+    "share_matching_best": 0.14666666666666667,
+    "median_s": 0.0
+   },
+   "two_opt": {
+    "n": 300,
+    "mean": 9.207126666666666,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 3.7415000000000003,
+    "p75": 14.8095,
+    "p90": 27.48,
+    "share_matching_best": 0.32666666666666666,
+    "median_s": 0.0
+   },
+   "or_opt": {
+    "n": 300,
+    "mean": 1.0770366666666666,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.00775,
+    "p90": 3.892600000000001,
+    "share_matching_best": 0.75,
+    "median_s": 0.0
+   },
+   "simulated_annealing": {
+    "n": 300,
+    "mean": 0.03138,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "share_matching_best": 0.9766666666666667,
+    "median_s": 0.5
+   },
+   "genetic": {
+    "n": 300,
+    "mean": 0.7277166666666667,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.03940000000000896,
+    "share_matching_best": 0.9,
+    "median_s": 0.5
+   },
+   "ant_colony": {
+    "n": 300,
+    "mean": 2.66025,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 2.5622499999999997,
+    "p90": 8.454600000000001,
+    "share_matching_best": 0.5833333333333334,
+    "median_s": 0.5
+   },
+   "ortools": {
+    "n": 300,
+    "mean": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "share_matching_best": 1.0,
+    "median_s": 1.001
+   }
+  }
+ }
+}

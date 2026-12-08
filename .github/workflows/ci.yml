@@ -1,0 +1,15 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  pytest:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[llm,lade,dev]"
+      - run: pytest -q   # no maps and no models in CI: map-dependent tests skip

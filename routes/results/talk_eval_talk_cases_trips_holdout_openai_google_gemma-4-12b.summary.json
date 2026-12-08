@@ -1,0 +1,56 @@
+{
+ "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+ "cases": 12,
+ "route_cases": 10,
+ "refusal_cases": 2,
+ "end_to_end_correct_pct": 83.3,
+ "route_requests_correct_pct": 80.0,
+ "parsed_by_model_pct": 100.0,
+ "model_parse_correct_pct": 80.0,
+ "field_accuracy_pct": {
+  "city": 100.0,
+  "origin": 100.0,
+  "destination": 90.0,
+  "optimise": 100.0,
+  "alternatives": 100.0,
+  "stops": 90.0,
+  "return_to_start": 100.0,
+  "keep_order": 90.0
+ },
+ "trip_requests_correct_pct": 80.0,
+ "refusals_correct_pct": 100.0,
+ "explained_by_model_first_try_pct": 70.0,
+ "explained_by_model_after_retry_pct": 20.0,
+ "explained_by_template_pct": 10.0,
+ "explanations_verified_pct": 100.0,
+ "seconds_per_request_median": 5.54,
+ "seconds_per_model_call_median": 3.0,
+ "output_tokens_per_call_median": 81,
+ "crashes": 0,
+ "wrong": [
+  {
+   "id": "th03",
+   "tags": [
+    "trip",
+    "keep_order",
+    "arrows",
+    "uncovered_cue"
+   ],
+   "fields": {
+    "keep_order": false
+   }
+  },
+  {
+   "id": "th06",
+   "tags": [
+    "trip",
+    "ending_up_at",
+    "uncovered_cue"
+   ],
+   "fields": {
+    "destination": false,
+    "stops": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+# jac-llm-route-planner — MIT licence.
+# Versions are the ones tested on the Mac (Python 3.12); lower bounds are deliberately close to them.
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jac-llm-route-planner"
+version = "0.1.0"
+description = "Shortest paths and multi-stop trips on OpenStreetMap road networks, explained by local LLMs and checked against the planner's own figures"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Subodh Sonwalkar" }]
+dependencies = [
+  "networkx>=3.4",
+  "numpy>=2.0",
+  "osmnx>=2.0",          # graph loading, nearest nodes/edges (brings geopandas, shapely, pandas)
+  "scikit-learn>=1.5",   # nearest_nodes on unprojected graphs
+  "scipy>=1.13",
+  "ortools>=9.10",       # multi-stop solvers (routes/tsp)
+  "pypinyin>=0.51",      # English/pinyin names for Chongqing
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+llm = ["jaclang>=0.16.7", "byllm>=0.6.19", "litellm>=1.80"]   # talking layer and advisor
+maps = ["osmium>=4.0"]                                           # offline places from .osm.pbf (also needs osmium-tool)
+lade = ["pyarrow>=18"]                                           # LaDe parquet files
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["routes", "routes.tsp", "nx_extensions", "llm_bench"]
+py-modules = ["workbench", "benchmark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+  "ignore::pytest.PytestAssertRewriteWarning",            # jaclang's import hook
+  "ignore:builtin type .* has no __module__:DeprecationWarning",  # OR-Tools SWIG types
+]

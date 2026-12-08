@@ -1,0 +1,42 @@
+{
+ "label": "gemma12b-v2",
+ "cases": 36,
+ "route_cases": 29,
+ "refusal_cases": 7,
+ "end_to_end_correct_pct": 97.2,
+ "route_requests_correct_pct": 96.6,
+ "parsed_by_model_pct": 96.6,
+ "model_parse_correct_pct": 93.1,
+ "field_accuracy_pct": {
+  "city": 100.0,
+  "origin": 100.0,
+  "destination": 96.6,
+  "optimise": 100.0,
+  "alternatives": 100.0,
+  "stops": 100.0,
+  "return_to_start": 100.0,
+  "keep_order": 100.0
+ },
+ "trip_requests_correct_pct": 100.0,
+ "refusals_correct_pct": 100.0,
+ "explained_by_model_first_try_pct": 89.7,
+ "explained_by_model_after_retry_pct": 6.9,
+ "explained_by_template_pct": 0.0,
+ "explanations_verified_pct": 100.0,
+ "seconds_per_request_median": 3.55,
+ "seconds_per_model_call_median": 1.4,
+ "output_tokens_per_call_median": 65.5,
+ "crashes": 0,
+ "wrong": [
+  {
+   "id": "pn03",
+   "tags": [
+    "reversed",
+    "paraphrased_name"
+   ],
+   "fields": {
+    "destination": false
+   }
+  }
+ ]
+}

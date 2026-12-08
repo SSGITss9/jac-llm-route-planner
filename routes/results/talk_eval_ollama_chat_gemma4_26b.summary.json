@@ -1,0 +1,38 @@
+{
+ "label": "ollama_chat/gemma4:26b",
+ "cases": 30,
+ "route_cases": 24,
+ "refusal_cases": 6,
+ "end_to_end_correct_pct": 96.7,
+ "route_requests_correct_pct": 95.8,
+ "parsed_by_model_pct": 100.0,
+ "model_parse_correct_pct": 95.8,
+ "field_accuracy_pct": {
+  "city": 100.0,
+  "origin": 100.0,
+  "destination": 95.8,
+  "optimise": 100.0,
+  "alternatives": 100.0
+ },
+ "refusals_correct_pct": 100.0,
+ "explained_by_model_first_try_pct": 91.7,
+ "explained_by_model_after_retry_pct": 4.2,
+ "explained_by_template_pct": 0.0,
+ "explanations_verified_pct": 100.0,
+ "seconds_per_request_median": 52.85,
+ "seconds_per_model_call_median": 25.65,
+ "output_tokens_per_call_median": 2535.5,
+ "crashes": 0,
+ "wrong": [
+  {
+   "id": "pn03",
+   "tags": [
+    "reversed",
+    "paraphrased_name"
+   ],
+   "fields": {
+    "destination": false
+   }
+  }
+ ]
+}
