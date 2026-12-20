@@ -1,0 +1,87 @@
+{
+ "label": "ollama_chat/gemma4:26b_think-off_explain-gold-x3",
+ "file": "talk_eval_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+ "explanations": 87,
+ "requests": 29,
+ "failed_rows": 0,
+ "model_call_errors": 0,
+ "first_try_accepted": {
+  "k": 86,
+  "n": 87,
+  "pct": 98.9,
+  "ci95": [
+   93.8,
+   99.8
+  ]
+ },
+ "accepted_after_retry": {
+  "k": 1,
+  "n": 87,
+  "pct": 1.1,
+  "ci95": [
+   0.2,
+   6.2
+  ]
+ },
+ "template_used": {
+  "k": 0,
+  "n": 87,
+  "pct": 0.0,
+  "ci95": [
+   0.0,
+   4.2
+  ]
+ },
+ "shown_verified": {
+  "k": 87,
+  "n": 87,
+  "pct": 100.0,
+  "ci95": [
+   95.8,
+   100.0
+  ]
+ },
+ "first_try_passes_strict": {
+  "k": 0,
+  "n": 87,
+  "pct": 0.0,
+  "ci95": [
+   0.0,
+   4.2
+  ]
+ },
+ "first_try_passes_current_checker": {
+  "k": 86,
+  "n": 87,
+  "pct": 98.9,
+  "ci95": [
+   93.8,
+   99.8
+  ]
+ },
+ "volume_model_shown": {
+  "n": 87,
+  "distance_pct": 100.0,
+  "time_pct": 100.0,
+  "free_flow_pct": 100.0,
+  "roads_named_mean": 2.76,
+  "stops_named_share_trips": 1.0,
+  "warnings_named_share": 1.0,
+  "words_mean": 47.28
+ },
+ "volume_template_baseline": {
+  "n": 29,
+  "distance_pct": 100.0,
+  "time_pct": 100.0,
+  "roads_named_mean": 3.24,
+  "words_mean": 72.31
+ },
+ "seconds_per_explanation_median": 1.1,
+ "output_tokens_per_explanation_median": 74,
+ "first_try_problems": [
+  {
+   "id": "mh07#r2",
+   "problems": "number not in the facts: '900 m'"
+  }
+ ]
+}

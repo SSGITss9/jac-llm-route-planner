@@ -1,0 +1,4 @@
+model,clear_pick_pct,many_pct,one_pct,approx_pct,shuffled_pct,cf_follows_data_pct,cf_textbook_pct,eligibility_error_pct,consistent_pct,reason_verified_pct,reason_contradicts_pct,probe_pct,s_per_call,tokens_per_call
+ollama_chat/gemma4:26b,96.0,100.0,100.0,77.8,100.0,100.0,0.0,0.0,94.3,100.0,0.0,81.0,0.69,45.0
+openai/google/gemma-4-12b,100.0,100.0,100.0,100.0,100.0,100.0,0.0,0.0,100.0,100.0,0.0,76.2,1.5,61.0
+openai/qwen/qwen3.6-27b,40.4,28.6,100.0,5.6,61.9,9.5,14.3,0.0,80.0,100.0,21.0,38.1,4.8,96.0

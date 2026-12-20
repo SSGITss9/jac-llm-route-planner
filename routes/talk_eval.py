@@ -47,8 +47,12 @@ def load_cases(path: Path = CASES) -> list[dict]:
 
 
 def run(parse_fn: Callable | None, explain_fn: Callable | None, call_log: list, label: str,
-        cases_path: Path = CASES, out_path: Path | None = None) -> Path:
-    """Answer every case (resuming a partial run) and append one JSON line per case."""
+        cases_path: Path = CASES, out_path: Path | None = None, repeats: int = 1, gold_parse: bool = False) -> Path:
+    """Answer every case (resuming a partial run) and append one JSON line per case.
+
+    Phase 2.5 explanation runs: gold_parse=True skips the parse model (each route case's own
+    `expect` request is used, so only the explanation step varies; refusal cases are skipped),
+    and repeats=N answers each case N times, with ids "<case>#r1" .. "<case>#rN"."""
     out_path = out_path or RESULTS / f"talk_eval_{safe_label(label)}.jsonl"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     done = set()
@@ -59,15 +63,21 @@ def run(parse_fn: Callable | None, explain_fn: Callable | None, call_log: list, 
             except (json.JSONDecodeError, KeyError):
                 pass
     cases = load_cases(cases_path)
-    for i, case in enumerate(cases, 1):
-        if case["id"] in done:
+    if gold_parse:
+        cases = [c for c in cases if "expect" in c]
+    jobs = [(c, k) for c in cases for k in range(1, repeats + 1)]
+    for i, (case, rep) in enumerate(jobs, 1):
+        rid = f"{case['id']}#r{rep}" if (repeats > 1 or gold_parse) else case["id"]
+        if rid in done:
             continue
         n_calls = len(call_log)
         t0 = time.monotonic()
+        case_parse = (lambda t, c=case: dict(c["expect"])) if gold_parse else parse_fn
         try:
-            a = T.answer(case["text"], parse_fn, explain_fn, case.get("default_city", ""))
+            a = T.answer(case["text"], case_parse, explain_fn, case.get("default_city", ""))
             row = {
                 "ok": a.ok, "parsed_by": a.parsed_by, "request": a.request, "parse_problems": a.parse_problems,
+                "model_request": a.model_request, "cue_changes": a.cue_changes,
                 "problems": a.problems, "explained_by": a.explained_by, "explanation": a.explanation,
                 "verification": a.verification, "attempts": a.attempts,
                 "facts_summary": None if not a.facts else {
@@ -77,11 +87,11 @@ def run(parse_fn: Callable | None, explain_fn: Callable | None, call_log: list, 
             }
         except Exception as e:                      # never let one case stop the run
             row = {"ok": False, "crash": f"{type(e).__name__}: {e}"}
-        row.update({"id": case["id"], "label": label, "seconds": round(time.monotonic() - t0, 2),
-                    "calls": call_log[n_calls:]})
+        row.update({"id": rid, "case": case["id"], "rep": rep, "label": label,
+                    "seconds": round(time.monotonic() - t0, 2), "calls": call_log[n_calls:]})
         with open(out_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
-        print(f"  [{i}/{len(cases)}] {case['id']}: ok={row['ok']} parsed_by={row.get('parsed_by')} "
+        print(f"  [{i}/{len(jobs)}] {rid}: ok={row['ok']} parsed_by={row.get('parsed_by')} "
               f"explained_by={row.get('explained_by')} {row['seconds']} s", flush=True)
     return out_path
 
@@ -104,6 +114,15 @@ def _place(city: str, name: str) -> str | None:
 
 
 def score_row(case: dict, row: dict) -> dict:
+    s = _score_row(case, row)
+    # The model's own reading, before the trip cue rules (logged since 2026-12-17): was it right?
+    if s["kind"] == "route" and row.get("model_request") is not None:
+        s["model_reading_correct"] = _score_row(case, {"ok": True, "request": row["model_request"]})["correct"]
+        s["cue_changes"] = list(row.get("cue_changes") or [])
+    return s
+
+
+def _score_row(case: dict, row: dict) -> dict:
     s: dict[str, Any] = {"id": case["id"], "tags": case.get("tags", [])}
     if "fail" in case:
         s["kind"] = "refusal"
@@ -189,6 +208,10 @@ def score(path: Path, cases_path: Path = CASES) -> dict:
         "seconds_per_request_median": round(statistics.median(secs), 2) if secs else None,
         "seconds_per_model_call_median": round(statistics.median(call_secs), 2) if call_secs else None,
         "output_tokens_per_call_median": statistics.median(out_tokens) if out_tokens else None,
+        "model_reading_correct_pct": share([s for s in routes if "model_reading_correct" in s],
+                                           lambda s: s["model_reading_correct"]),
+        "cue_rules_changed": [s["id"] for s in routes if s.get("cue_changes")],
+        "undone_by_cue_rules": [s["id"] for s in routes if s.get("model_reading_correct") and not s["correct"]],
         "crashes": sum(1 for r in rows if r.get("crash")),
         "wrong": [{"id": s["id"], "tags": s["tags"], **({"fields": {k: v for k, v in s["fields"].items() if not v}}
                                                          if s["kind"] == "route" else {"refused": False})}
@@ -209,6 +232,10 @@ def print_summary(s: dict) -> None:
           f"verified {s['explanations_verified_pct']}%")
     print(f"Speed: {s['seconds_per_request_median']} s per request (median), "
           f"{s['seconds_per_model_call_median']} s per model call, {s['output_tokens_per_call_median']} output tokens per call")
+    if s.get("model_reading_correct_pct") is not None:
+        print(f"Model's own reading correct (before trip cue rules): {s['model_reading_correct_pct']}%; "
+              f"cue rules changed {s['cue_rules_changed'] or 'none'}; "
+              f"correct reading undone by cue rules: {s['undone_by_cue_rules'] or 'none'}")
     if s["crashes"]:
         print(f"Crashes: {s['crashes']}")
     for w in s["wrong"]:

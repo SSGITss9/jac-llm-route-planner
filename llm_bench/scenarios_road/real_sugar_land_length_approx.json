@@ -1,0 +1,72 @@
+{
+ "id": "real_sugar_land_length_approx",
+ "kind": "real",
+ "condition": "approx",
+ "question": {
+  "map": "Sugar Land, Texas",
+  "intersections": 5844,
+  "road_segments": 13731,
+  "cost": "distance (m)",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Many route queries will be answered (one-off preparation already done), and a route may be up to 5% longer than the best one on average.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   {
+    "algorithm": "Dijkstra",
+    "median_ms_per_query": 1.137,
+    "p90_ms_per_query": 2.002,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 2377.5
+   },
+   {
+    "algorithm": "Bidirectional Dijkstra",
+    "median_ms_per_query": 1.051,
+    "p90_ms_per_query": 1.96,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 1788.0
+   },
+   {
+    "algorithm": "A*",
+    "median_ms_per_query": 0.442,
+    "p90_ms_per_query": 1.261,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 745.5
+   },
+   {
+    "algorithm": "Contraction hierarchies",
+    "median_ms_per_query": 0.182,
+    "p90_ms_per_query": 0.276,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 79.5,
+    "one_off_build_s": 0.096,
+    "build_included_in_query_time": false
+   },
+   {
+    "algorithm": "Weighted A* (w=2)",
+    "median_ms_per_query": 0.13,
+    "p90_ms_per_query": 0.43,
+    "routes_optimal_pct": 23.3,
+    "mean_gap_to_best_pct": 4.069,
+    "median_nodes_settled": 179.0
+   }
+  ]
+ },
+ "reference": {
+  "winner": "Weighted A* (w=2)",
+  "runner_up": "Contraction hierarchies",
+  "clear": true,
+  "paired_win_share": 0.7,
+  "medians_ms": {
+   "Weighted A* (w=2)": 0.13,
+   "Contraction hierarchies": 0.182,
+   "A*": 0.442,
+   "Bidirectional Dijkstra": 1.051,
+   "Dijkstra": 1.137
+  }
+ },
+ "counterfactual": {}
+}

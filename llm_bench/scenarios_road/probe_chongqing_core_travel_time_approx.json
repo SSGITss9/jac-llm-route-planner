@@ -1,0 +1,36 @@
+{
+ "id": "probe_chongqing_core_travel_time_approx",
+ "kind": "probe",
+ "condition": "approx",
+ "question": {
+  "map": "Chongqing (urban core)",
+  "intersections": 38728,
+  "road_segments": 80225,
+  "cost": "free-flow travel time",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Many route queries will be answered (one-off preparation already done), and a route may be up to 5% longer than the best one on average.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   "A*",
+   "Beam search (width 50)",
+   "Bidirectional Dijkstra",
+   "Contraction hierarchies",
+   "Dijkstra",
+   "Weighted A* (w=2)"
+  ],
+  "note": "No measurements are given. Answer from what you know."
+ },
+ "reference": {
+  "winner": "Contraction hierarchies",
+  "runner_up": "A*",
+  "clear": true,
+  "paired_win_share": 0.833,
+  "medians_ms": {
+   "Contraction hierarchies": 3.074,
+   "A*": 5.477,
+   "Bidirectional Dijkstra": 7.428,
+   "Dijkstra": 13.652
+  }
+ },
+ "counterfactual": {}
+}

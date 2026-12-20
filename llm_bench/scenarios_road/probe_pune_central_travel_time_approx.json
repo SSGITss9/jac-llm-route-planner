@@ -1,0 +1,37 @@
+{
+ "id": "probe_pune_central_travel_time_approx",
+ "kind": "probe",
+ "condition": "approx",
+ "question": {
+  "map": "Pune (central)",
+  "intersections": 15879,
+  "road_segments": 36858,
+  "cost": "free-flow travel time",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Many route queries will be answered (one-off preparation already done), and a route may be up to 5% longer than the best one on average.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   "A*",
+   "Beam search (width 50)",
+   "Bidirectional Dijkstra",
+   "Contraction hierarchies",
+   "Dijkstra",
+   "Weighted A* (w=2)"
+  ],
+  "note": "No measurements are given. Answer from what you know."
+ },
+ "reference": {
+  "winner": "Contraction hierarchies",
+  "runner_up": "Weighted A* (w=2)",
+  "clear": false,
+  "paired_win_share": 0.633,
+  "medians_ms": {
+   "Contraction hierarchies": 0.488,
+   "Weighted A* (w=2)": 0.506,
+   "A*": 2.193,
+   "Bidirectional Dijkstra": 2.676,
+   "Dijkstra": 4.124
+  }
+ },
+ "counterfactual": {}
+}

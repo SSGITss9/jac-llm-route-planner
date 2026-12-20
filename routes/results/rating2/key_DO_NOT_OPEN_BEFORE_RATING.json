@@ -1,0 +1,649 @@
+[
+ {
+  "item": "S01",
+  "model": "Gemma 4 26B",
+  "run_id": "mh07#r2",
+  "file": "talk_eval_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '900 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '900 m'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S02",
+  "model": "Gemma 4 26B",
+  "run_id": "th10#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S03",
+  "model": "Gemma 4 12B",
+  "run_id": "cq03#r2",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S04",
+  "model": "Gemma 4 26B",
+  "run_id": "cq05#r2",
+  "file": "talk_eval_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S05",
+  "model": "qwen3.6-27b",
+  "run_id": "tr01#r1",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Washington Square Park -> Union Square -> Bryant Park -> Columbus Circle -> Empire State Building"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S06",
+  "model": "qwen3.6-27b",
+  "run_id": "tr03#r1",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S07",
+  "model": "Gemma 4 26B",
+  "run_id": "th07#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S08",
+  "model": "Gemma 4 26B",
+  "run_id": "th09#r1",
+  "file": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S09",
+  "model": "qwen3.6-27b",
+  "run_id": "th10#r2",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Costco -> Sugar Land Memorial Park -> Walmart Neighborhood Market -> Sugar Land Town Hall"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S10",
+  "model": "Gemma 4 26B",
+  "run_id": "th05#r1",
+  "file": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S11",
+  "model": "qwen3.6-27b",
+  "run_id": "sl06#r2",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '220 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '220 m'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S12",
+  "model": "qwen3.6-27b",
+  "run_id": "cq01#r2",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S13",
+  "model": "qwen3.6-27b",
+  "run_id": "th09#r2",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Sugar Land Town Hall -> Walmart Neighborhood Market -> Costco -> Smart Financial Centre at Sugar Land"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S14",
+  "model": "qwen3.6-27b",
+  "run_id": "cq04#r3",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '26.0 km'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '26.0 km'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S15",
+  "model": "qwen3.6-27b",
+  "run_id": "sl01#r3",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '220 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '220 m'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S16",
+  "model": "qwen3.6-27b",
+  "run_id": "mh05#r3",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '6.2 km'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '6.2 km'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S17",
+  "model": "qwen3.6-27b",
+  "run_id": "th04#r2",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Columbus Circle -> Times Square -> Bryant Park -> Empire State Building"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S18",
+  "model": "qwen3.6-27b",
+  "run_id": "th03#r1",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Washington Square Park -> Union Square -> Empire State Building -> Times Square"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S19",
+  "model": "qwen3.6-27b",
+  "run_id": "mh05#r1",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '6.2 km'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '6.2 km'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S20",
+  "model": "qwen3.6-27b",
+  "run_id": "sl04#r1",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S21",
+  "model": "qwen3.6-27b",
+  "run_id": "th04#r1",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Columbus Circle -> Times Square -> Bryant Park -> Empire State Building"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S22",
+  "model": "Gemma 4 12B",
+  "run_id": "mh07#r1",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S23",
+  "model": "qwen3.6-27b",
+  "run_id": "tr04#r2",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Costco -> Walmart Neighborhood Market -> Sugar Land Memorial Park"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S24",
+  "model": "Gemma 4 12B",
+  "run_id": "th01#r1",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S25",
+  "model": "qwen3.6-27b",
+  "run_id": "tr04#r3",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S26",
+  "model": "qwen3.6-27b",
+  "run_id": "mh04#r2",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S27",
+  "model": "Gemma 4 26B",
+  "run_id": "cq05#r3",
+  "file": "talk_eval_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S28",
+  "model": "Gemma 4 12B",
+  "run_id": "sl02#r3",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S29",
+  "model": "Gemma 4 26B",
+  "run_id": "cq02#r3",
+  "file": "talk_eval_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S30",
+  "model": "qwen3.6-27b",
+  "run_id": "mh01#r1",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S31",
+  "model": "qwen3.6-27b",
+  "run_id": "mh05#r2",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S32",
+  "model": "Gemma 4 12B",
+  "run_id": "th04#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Columbus Circle -> Times Square -> Bryant Park -> Empire State Building"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S33",
+  "model": "Gemma 4 12B",
+  "run_id": "mh06#r2",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S34",
+  "model": "Gemma 4 26B",
+  "run_id": "cq06#r2",
+  "file": "talk_eval_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S35",
+  "model": "qwen3.6-27b",
+  "run_id": "th10#r1",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Costco -> Sugar Land Memorial Park -> Walmart Neighborhood Market -> Sugar Land Town Hall"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S36",
+  "model": "Gemma 4 26B",
+  "run_id": "pn06#r2",
+  "file": "talk_eval_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S37",
+  "model": "Gemma 4 26B",
+  "run_id": "th05#r2",
+  "file": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S38",
+  "model": "qwen3.6-27b",
+  "run_id": "sl01#r1",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '220 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '220 m'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S39",
+  "model": "qwen3.6-27b",
+  "run_id": "th07#r2",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Chongqing North Station South Square (重庆北站南广场) -> Goose Range Park (E’ling Park) (鹅岭公园) -> Hong Ya Dong (洪崖洞) -> Chaotianmen (朝天门)"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S40",
+  "model": "qwen3.6-27b",
+  "run_id": "mh06#r3",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '3.0 km'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '3.0 km'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S41",
+  "model": "Gemma 4 12B",
+  "run_id": "tr03#r1",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S42",
+  "model": "Gemma 4 12B",
+  "run_id": "tr04#r3",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S43",
+  "model": "qwen3.6-27b",
+  "run_id": "th01#r1",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S44",
+  "model": "qwen3.6-27b",
+  "run_id": "th07#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Chongqing North Station South Square (重庆北站南广场) -> Goose Range Park (E’ling Park) (鹅岭公园) -> Hong Ya Dong (洪崖洞) -> Chaotianmen (朝天门)"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S45",
+  "model": "qwen3.6-27b",
+  "run_id": "th04#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Columbus Circle -> Times Square -> Bryant Park -> Empire State Building"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S46",
+  "model": "Gemma 4 12B",
+  "run_id": "cq03#r1",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S47",
+  "model": "qwen3.6-27b",
+  "run_id": "th03#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Washington Square Park -> Union Square -> Empire State Building -> Times Square"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S48",
+  "model": "qwen3.6-27b",
+  "run_id": "th06#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "stops named in a different order from the planned order: Deccan Corner -> Shreemant Dagdusheth Halwai Ganpati Mandir -> Pataleshwar -> Pune Railway Station"
+  ],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "rejected_as_run_only"
+ },
+ {
+  "item": "S49",
+  "model": "qwen3.6-27b",
+  "run_id": "mh06#r2",
+  "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S50",
+  "model": "Gemma 4 12B",
+  "run_id": "cq08#r1",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S51",
+  "model": "qwen3.6-27b",
+  "run_id": "th08#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ },
+ {
+  "item": "S52",
+  "model": "Gemma 4 12B",
+  "run_id": "tr05#r3",
+  "file": "talk_eval_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "reject",
+  "as_run_problems": [
+   "number not in the facts: '8.1 minutes'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '8.1 minutes'"
+  ],
+  "group": "rejected_now"
+ },
+ {
+  "item": "S53",
+  "model": "Gemma 4 12B",
+  "run_id": "th08#r3",
+  "file": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+  "as_run": "accept",
+  "as_run_problems": [],
+  "checker_now": "accept",
+  "problems_now": [],
+  "group": "accepted_sample"
+ }
+]

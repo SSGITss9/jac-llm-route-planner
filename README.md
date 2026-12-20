@@ -79,13 +79,36 @@ free-flow estimates from speed limits and road classes, not traffic.
 | Held-out trips, 12 requests | Gemma 4 12B | 83.3% | **8/10** | 2/2 | 100% | 5.5 |
 | | Gemma 4 26B | 83.3% | **8/10** | 2/2 | 100% | 2.7 |
 | | Rules only | 16.7% | 0/10 | 2/2 | – | 0.0 |
+| Held-out trips set 2, 22 requests, temperature 0 | Gemma 4 12B, LM Studio | 86.4% | 17/20 | 2/2 | 100% | 3.6 |
+| | Gemma 4 26B, Ollama, thinking off | **90.9%** | **18/20** | 2/2 | 100% | 2.4 |
+| | qwen3.6-27b, LM Studio | **90.9%** | **18/20** | 2/2 | 100% | 10.7 |
+| | Rules only | 9.1% | 0/20 | 2/2 | 100% (template) | 0.1 |
 
 The main set covers four cities and includes Hindi-English, Chinese, reversed and paraphrased
 requests, and requests that must be refused (unknown places, unknown city, non-route questions).
 The trip rules were adjusted after seeing the main set's trip results, so trip accuracy should be
-read from the **held-out set**, written afterwards. Both held-out misses were caused by those rules
-overriding a correct model reading ("exactly that sequence", "ending up at"); the rules were extended
-afterwards, which the held-out figure does not reflect.
+read from the **held-out set**, written afterwards. Both misses on the first held-out set
+came from phrasings the rules did not know ("exactly that sequence", "ending up at"); that the models
+had read them correctly was inferred, because those runs did not log the model's reading. The rules
+were extended afterwards, which that figure does not reflect. A second held-out set (20 trips) logs
+each model's reading before the rules: there the rules repaired 5–9 readings per model and broke one.
+The models' own readings, before the rules, were correct on 9, 10 and 14 of the 20 trips (Gemma 12B,
+Gemma 26B, qwen); most errors were a "keep this order" flag set on trips that did not ask for it.
+With default sampling instead of temperature 0, the trip scores were 16, 18 and 18 of 20.
+
+### Explanation checker against a human rater
+
+| Comparison (53 explanations, out of sample) | Agreement | False acceptance | False rejection | κ |
+|---|---|---|---|---|
+| Frozen checker vs final labels | 49 (82–97%) | 1/7 | 3/46 | 0.71 |
+| Frozen checker vs labels as first rated | 42 (67–88%) | 8/14 | 3/39 | 0.40 |
+| Checker as it ran then | 35 (53–77%) | 1/7 | 17/46 | 0.25 |
+
+One rater, the author. The final labels count a warning left out of an explanation as not wrong,
+because code appends missing warnings before display; that rule was settled after the rating, with the
+key open, and changed 7 labels, all on explanations the checker had accepted. Both rows are reported.
+On the development set a strict exact-match check rejected 49 of 51 correct explanations.
+`python routes/results/rating/score_rating.py` rebuilds this table from `human_labels.json`.
 
 ### Road routing (30 random trips per city, median ms)
 
@@ -122,15 +145,72 @@ independent tests (road fit and building footprints) support this.
 
 Errors came mostly from the rules of the question, not from the reading of numbers: once code applies
 the rules and the model only chooses among eligible candidates, small local models match the cloud
-model. Only 48% of Gemma's v3 explanations passed a check of their numbers, which is why the route
-planner checks every explanation.
+model. Gemma's v3 rationales quoted real numbers in 22 of 23
+answers, but 12 of 23 contained garbled field names; a free-text reason can be wrong in ways a number
+check misses, which is why the route planner checks every explanation it shows.
+
+On real road maps (99 questions with a clear answer), three changes to the question and answer format
+(removing an ambiguous input field, asking for the reason before the pick, temperature 0) took the
+three local models from 33–97 to 99 of 99. The changes were chosen one after another on the same
+questions, so this result still needs confirming on new ones.
 
 ## Maps
 
-Maps are not included. `routes/download_maps.py` builds them from OpenStreetMap extracts
-(Geofabrik), cut to a bounding box with `osmium extract`; `routes/places_offline.py` adds named
-places; `routes/names_en.py` adds English and pinyin names for Chongqing. Built maps, extracts and
-caches go to `routes/maps/` (git-ignored). Overpass is supported but unreliable for large areas.
+Maps are not included. You build each city once from an OpenStreetMap extract; after that everything
+runs offline. Built maps and extracts go to `routes/maps/` (git-ignored).
+
+**1. Install osmium-tool**, which cuts a small area out of a large extract:
+
+```bash
+brew install osmium-tool          # macOS (Homebrew)
+sudo apt install osmium-tool      # Debian / Ubuntu
+osmium --version                  # check it is on your PATH
+```
+
+**2. Download the regional extract for each city** from Geofabrik (download.geofabrik.de). Sizes are
+from December 2026.
+
+| City key | Geofabrik file | Size |
+|---|---|---|
+| `sugar_land` | north-america/us/texas-latest.osm.pbf | about 700 MB |
+| `manhattan` | north-america/us/new-york-latest.osm.pbf | about 480 MB |
+| `pune_central` | asia/india/western-zone-latest.osm.pbf (if your cut in step 3 comes out nearly empty, use asia/india-latest.osm.pbf, 1.6 GB) | about 215 MB |
+| `chongqing_core` | asia/china/chongqing-latest.osm.pbf | about 31 MB |
+
+**3. Cut each city out with `osmium extract`.** The boxes are west,south,east,north in degrees and
+cover each map with a margin. The file names must be exactly these, in `routes/maps/extracts/`:
+
+```bash
+mkdir -p routes/maps/extracts
+osmium extract -b -95.70,29.54,-95.58,29.67   texas-latest.osm.pbf      -o routes/maps/extracts/sugar_land.osm.pbf
+osmium extract -b -74.03,40.69,-73.90,40.89   new-york-latest.osm.pbf   -o routes/maps/extracts/manhattan.osm.pbf
+osmium extract -b 73.79,18.46,73.92,18.58     western-zone-latest.osm.pbf -o routes/maps/extracts/pune_central.osm.pbf
+osmium extract -b 106.22,29.35,106.78,29.85   chongqing-latest.osm.pbf  -o routes/maps/extracts/chongqing_core.osm.pbf
+```
+
+Each cut file is a few megabytes (ours: Sugar Land 3.4 MB, Manhattan 26 MB, Pune 5.7 MB, Chongqing
+8.7 MB). The regional files can be deleted afterwards.
+
+**4. Build the road networks, then add named places**, one city at a time:
+
+```bash
+.venv/bin/python -m routes.download_maps --only chongqing_core --pbf routes/maps/extracts/chongqing_core.osm.pbf
+.venv/bin/python -m routes.places_offline --only chongqing_core
+```
+
+Repeat for `sugar_land`, `manhattan` and `pune_central`. Pune and Chongqing are cut to a fixed radius around the
+city centre. Sugar Land and Manhattan are cut to the city boundary, which needs one online lookup
+(OpenStreetMap's Nominatim); without internet the whole box is kept, giving a slightly larger map.
+`routes/names_en.py` adds English and pinyin names for Chongqing when the map loads.
+
+**5. Check the result:** `.venv/bin/pytest -q` now also runs the tests that need the maps, and
+`routes/maps/<city>.meta.json` records each map's size and bounding box.
+
+OpenStreetMap changes daily, so a map built today differs slightly from ours (built in November
+2026 from extracts of that month): the paper's map sizes and timings will not match exactly.
+Sugar Land can also be built straight from OpenStreetMap's Overpass service with
+`.venv/bin/python -m routes.download_maps --only sugar_land`, as ours was; Overpass is unreliable
+for the larger cities.
 
 ## Data and licences
 
@@ -151,7 +231,9 @@ caches go to `routes/maps/` (git-ignored). Overpass is supported but unreliable 
   planner warns and offers "did you mean" suggestions).
 - Explanation checks cover numbers, road names, stop order and traffic claims; direction words
   (left, north) are not checked.
-- Evaluation sets are small (36 and 12 requests); the held-out set is the one to quote for trips.
+- The checker's agreement figures measure agreement with one rater, the author; there is no second rater.
+- No baseline in which the model itself computes routes was run, and thinking-on models were not compared.
+- Evaluation sets are small (36 requests, and held-out sets of 12 and 22); the held-out sets are the ones to quote for trips.
 
 ## Authors
 
@@ -168,7 +250,7 @@ If you use this code or its results, please cite it (GitHub's "Cite this reposit
   author  = {Sonwalkar, Subodh},
   title   = {jac-llm-route-planner: shortest paths on real city maps, explained by local LLMs},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   license = {MIT},
   doi     = {10.5281/zenodo.24971312},
   url     = {https://github.com/SSGITss9/jac-llm-route-planner}

@@ -1,0 +1,69 @@
+{
+ "label": "talk_cases_trips_holdout2_openai/qwen/qwen3.6-27b_t0",
+ "cases": 22,
+ "route_cases": 20,
+ "refusal_cases": 2,
+ "end_to_end_correct_pct": 90.9,
+ "route_requests_correct_pct": 90.0,
+ "parsed_by_model_pct": 100.0,
+ "model_parse_correct_pct": 90.0,
+ "field_accuracy_pct": {
+  "city": 100.0,
+  "origin": 100.0,
+  "destination": 95.0,
+  "optimise": 100.0,
+  "alternatives": 100.0,
+  "stops": 95.0,
+  "return_to_start": 100.0,
+  "keep_order": 95.0
+ },
+ "trip_requests_correct_pct": 90.0,
+ "refusals_correct_pct": 100.0,
+ "explained_by_model_first_try_pct": 95.0,
+ "explained_by_model_after_retry_pct": 5.0,
+ "explained_by_template_pct": 0.0,
+ "explanations_verified_pct": 100.0,
+ "seconds_per_request_median": 10.68,
+ "seconds_per_model_call_median": 5.5,
+ "output_tokens_per_call_median": 99,
+ "model_reading_correct_pct": 70.0,
+ "cue_rules_changed": [
+  "tj01",
+  "tj02",
+  "tj10",
+  "tj13",
+  "tj14",
+  "tj15",
+  "tj17"
+ ],
+ "undone_by_cue_rules": [
+  "tj14"
+ ],
+ "crashes": 0,
+ "wrong": [
+  {
+   "id": "tj10",
+   "tags": [
+    "trip",
+    "wrap_up_at",
+    "uncovered_cue"
+   ],
+   "fields": {
+    "destination": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj14",
+   "tags": [
+    "trip",
+    "keep_order",
+    "hindi_english",
+    "uncovered_cue"
+   ],
+   "fields": {
+    "keep_order": false
+   }
+  }
+ ]
+}

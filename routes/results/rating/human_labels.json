@@ -1,0 +1,1349 @@
+{
+ "note": "Human labels for the explanation-checker study (paper section 5). One rater, the author (Subodh Sonwalkar). Round 1 (R01-R60): blind ratings, then adjudication with the key open of the 23 items where rater and checker disagreed or the rater was unsure. Round 2 (S01-S53): one rating per item, out of sample; 'final' after the reconciliation rules (display rounding allowed; coarser rounding, a changed warning number and a misspelt name are wrong; the order in which roads are mentioned is not a claim; a warning left out is not a wrong claim, because code appends missing warnings before display). Exported from the rating sheet on 2026-12-18. Column C (omits roads) measures completeness, not correctness, and is not used for the checker comparison.",
+ "round1": [
+  {
+   "item": "R01",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": "West 21st Street added."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R02",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": "Dairy Ashford, US Highway 90A, Industrial, Boulevard, West Airport Blvd, Commerce Green Blvd, University Blvd. added."
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "Explanation and Warnings mismatch. The Park is 220 m from the nearest road point vs 228 m in the Warnings.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "R03",
+   "blind": {
+    "numbers_right": "No",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": "West 42nd Street, Greenwich Ave, West 8th Street, MacDougal Street, Washington Square South added."
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R04",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R05",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R06",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "No",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct",
+   "final_reason": "Confirmed correct after review: the stops are named in the planned order."
+  },
+  {
+   "item": "R07",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Unsure",
+    "claims_nothing_extra": "Unsure",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R08",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R09",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Unsure",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R10",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R11",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R12",
+   "blind": {
+    "numbers_right": "No",
+    "names_and_order_right": "No",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R13",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R14",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R15",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "No",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "wrong",
+   "final_reason": "Wrong claim ('Shangqingssi Road', a misspelt road name) found when the rule list was applied to all 60 items."
+  },
+  {
+   "item": "R16",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R17",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "No",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "The order differs: Commonwealth, University, Lexington on Explanation and University, Lexington, Commonwealth on the Planner facts.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "The order differs: Commonwealth, University, Lexington on Explanation and University, Lexington, Commonwealth on the Planner facts."
+   },
+   "final": "correct",
+   "final_reason": "Road-mention order is not a claim (rule a); no claim contradicts the facts -> correct."
+  },
+  {
+   "item": "R18",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R19",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R20",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R21",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R22",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R23",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R24",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "No",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R25",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R26",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R27",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R28",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R29",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R30",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R31",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R32",
+   "blind": {
+    "numbers_right": "No",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "wrong",
+   "final_reason": "Wrong claim ('8.1 minutes') found when the rule list was applied to all 60 items."
+  },
+  {
+   "item": "R33",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R34",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R35",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R36",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "No",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "The order differs on Explanation: Raja Bahadur Mill Marg, Shivaji Road, Veer Santaji Ghorpade Marg. The planner has Shivaji Road, Raja Bahadur Mill Marg, Veer Santaji Ghorpade Marg.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "The order differs on Explanation: Raja Bahadur Mill Marg, Shivaji Road, Veer Santaji Ghorpade Marg. The planner has Shivaji Road, Raja Bahadur Mill Marg, Veer Santaji Ghorpade Marg."
+   },
+   "final": "correct",
+   "final_reason": "Road-mention order is not a claim (rule a) -> correct."
+  },
+  {
+   "item": "R37",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R38",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R39",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R40",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R41",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "Explanation has Honghi Road. The planner has Hongshi Road. Maybe it was a typo. Still it is wrong.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Explanation has Honghi Road. The planner has Hongshi Road. Maybe it was a typo. Still it is wrong."
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "R42",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R43",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R44",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R45",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R46",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R47",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R48",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R49",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R50",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "Explanation and Warnings mismatch. The Park is 220 m from the nearest road point vs 228 m in the Warnings.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "R51",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R52",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R53",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "Explanation has total Distance 900 m. The Planner has 0.86 km.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "R54",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R55",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R56",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "No",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "The Explanation road order although not specified and the Planner road order differ and could be construed as misleading.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "The Explanation road order although not specified and the Planner road order differ and could be construed as misleading."
+   },
+   "final": "correct",
+   "final_reason": "Road-mention order is not a claim (rule a) -> correct."
+  },
+  {
+   "item": "R57",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "The Explanation 5th Avenue_Park Avenue South does not match any Planner avenue. Maybe a typo.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "The Explanation 5th Avenue_Park Avenue South does not match any Planner avenue. Maybe a typo."
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "R58",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "No",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "Explanation has Honghi Road. The planner has Hongshi Road. Maybe it was a typo. Still it is wrong.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Explanation has Honghi Road. The planner has Hongshi Road. Maybe it was a typo. Still it is wrong."
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "R59",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "R60",
+   "blind": {
+    "numbers_right": "Yes",
+    "names_and_order_right": "Yes",
+    "claims_nothing_extra": "Yes",
+    "ok_to_show": "Yes",
+    "notes": null
+   },
+   "adjudication": {
+    "A_claim_contradicts_facts": "Yes",
+    "B_which_claim": "Explanation has total Distance 900 m. The Planner has 0.86 km.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  }
+ ],
+ "round2": [
+  {
+   "item": "S01",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "Explanation has total distance 900 m. Planner has 0.86 km.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "S02",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S03",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S04",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S05",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S06",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S07",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S08",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S09",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S10",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S11",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "Explanation has destination 220 m from nearest road. Warning says 228 m.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "S12",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S13",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S14",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S15",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "Explanation has destination 220 m from nearest road. Warning says 228 m.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "S16",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S17",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Roads in order in Explanation and Planner is not correct."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S18",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S19",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S20",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S21",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S22",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S23",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S24",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "The Warning has 3 places called 'Grand Central Terminal, which the Explanation omits.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct",
+   "final_reason": "A warning the explanation leaves out is not a wrong claim: code appends every missing warning before display -> correct."
+  },
+  {
+   "item": "S25",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S26",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S27",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S28",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S29",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S30",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S31",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S32",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "The Warning has 3 places called 'Times Square', which the Explanation omits.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "The Explanation misses 6thAvenue."
+   },
+   "final": "correct",
+   "final_reason": "A warning the explanation leaves out is not a wrong claim: code appends every missing warning before display -> correct."
+  },
+  {
+   "item": "S33",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "The Warning has 3 places called 'Times Square', which the Explanation omits.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct",
+   "final_reason": "A warning the explanation leaves out is not a wrong claim: code appends every missing warning before display -> correct."
+  },
+  {
+   "item": "S34",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S35",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S36",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S37",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S38",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "Explanation has destination 220 m from nearest road. Warning says 228 m.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "S39",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "The Warning is more specific regarding the distance from the road for Chongqing North Station South Square which is 160 m. The Expalantion bundles two places, the start and a stop, and rounds up the distance from the road to 180 m., the nearest number to the distance from the road for one stop 'Goose range Park'. Which is wrong for the starting point, Chongqing North Station South Square.",
+    "C_omits_or_reorders_misleadingly": null,
+    "notes": null
+   },
+   "final": "correct",
+   "final_reason": "Omitted warning only; code appends it before display -> correct."
+  },
+  {
+   "item": "S40",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "The Explanation has trip on 7th Avenue as 3.0 km. The Planner has 7th Avenue stretch as 2.47 km.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "S41",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "The explanation has Yang-Shuang Road on the route which is missing from the Planner. Also, Explanation misses the Warning about 2 places called 'Guanyinqiao'.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "The explanation has Yang-Shuang Road on the route which is missing from the Planner"
+   },
+   "final": "wrong",
+   "final_reason": "Misspelt road name (Yang-Shuang Road exists but is misspelt in the explanation); same rule as round 1 -> wrong."
+  },
+  {
+   "item": "S42",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned. Needed detailed and better explanation of roads taken."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S43",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned in the Explanation. The Planner has detailed and better explanation of roads taken which is missed by the Explanation."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S44",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "The Explanation misses the Warning regarding Chongqing North Station South Square being 160 m from the nearest road point and Goose Range Park being 182 m from the nearest road point.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned in the Explanation. The Planner has detailed and better explanation of roads taken which is missed by the Explanation."
+   },
+   "final": "correct",
+   "final_reason": "A warning the explanation leaves out is not a wrong claim: code appends every missing warning before display -> correct."
+  },
+  {
+   "item": "S45",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned in the Explanation. The Planner has detailed and better explanation of roads taken which is missed by the Explanation."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S46",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "The Warning has 2 places called 'Guanyinqiao', which the Explanation omits.",
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct",
+   "final_reason": "A warning the explanation leaves out is not a wrong claim: code appends every missing warning before display -> correct."
+  },
+  {
+   "item": "S47",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned in the Explanation. The Planner has detailed and better explanation of roads taken which is missed by the Explanation."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S48",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned in the Explanation. The Planner has detailed and better explanation of roads taken which is missed by the Explanation."
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S49",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S50",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S51",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "No",
+    "B_which_claim": null,
+    "C_omits_or_reorders_misleadingly": "No",
+    "notes": null
+   },
+   "final": "correct"
+  },
+  {
+   "item": "S52",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "Explanation travel time is 8.1 min. and the Planner travel time is 7.5 min.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned in the Explanation. The Planner has detailed and better explanation of roads taken which is missed by the Explanation."
+   },
+   "final": "wrong"
+  },
+  {
+   "item": "S53",
+   "rating": {
+    "A_claim_contradicts_facts_or_warnings": "Yes",
+    "B_which_claim": "Explanation misse the Warnings regarding 3 places called 'Shapingba', 2 places called 'Yangjiaping'.And, misses to state that the nearest road point to \"Goose Range Park' is 182 m.",
+    "C_omits_or_reorders_misleadingly": "Yes",
+    "notes": "Only a few roads mentioned in the Explanation. The Planner has detailed and better explanation of roads taken which is missed by the Explanation."
+   },
+   "final": "correct",
+   "final_reason": "A warning the explanation leaves out is not a wrong claim: code appends every missing warning before display -> correct."
+  }
+ ]
+}

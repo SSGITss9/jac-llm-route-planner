@@ -1,0 +1,4 @@
+A,B,pairs,A_only_correct,B_only_correct,p_exact
+ollama_chat/gemma4:26b think-off,openai/google/gemma-4-12b,99,0,0,1.0
+ollama_chat/gemma4:26b think-off,openai/qwen/qwen3.6-27b,99,10,0,0.002
+openai/google/gemma-4-12b,openai/qwen/qwen3.6-27b,99,10,0,0.002

@@ -1,0 +1,111 @@
+{
+ "label": "openai/qwen/qwen3.6-27b_explain-gold-x3",
+ "file": "talk_eval_openai_qwen_qwen3.6-27b_explain-gold-x3.jsonl",
+ "explanations": 87,
+ "requests": 29,
+ "failed_rows": 0,
+ "model_call_errors": 0,
+ "first_try_accepted": {
+  "k": 78,
+  "n": 87,
+  "pct": 89.7,
+  "ci95": [
+   81.5,
+   94.5
+  ]
+ },
+ "accepted_after_retry": {
+  "k": 9,
+  "n": 87,
+  "pct": 10.3,
+  "ci95": [
+   5.5,
+   18.5
+  ]
+ },
+ "template_used": {
+  "k": 0,
+  "n": 87,
+  "pct": 0.0,
+  "ci95": [
+   0.0,
+   4.2
+  ]
+ },
+ "shown_verified": {
+  "k": 87,
+  "n": 87,
+  "pct": 100.0,
+  "ci95": [
+   95.8,
+   100.0
+  ]
+ },
+ "first_try_passes_strict": {
+  "k": 0,
+  "n": 87,
+  "pct": 0.0,
+  "ci95": [
+   0.0,
+   4.2
+  ]
+ },
+ "first_try_passes_current_checker": {
+  "k": 80,
+  "n": 87,
+  "pct": 92.0,
+  "ci95": [
+   84.3,
+   96.0
+  ]
+ },
+ "volume_model_shown": {
+  "n": 87,
+  "distance_pct": 100.0,
+  "time_pct": 100.0,
+  "free_flow_pct": 100.0,
+  "roads_named_mean": 2.99,
+  "stops_named_share_trips": 1.0,
+  "warnings_named_share": 1.0,
+  "words_mean": 62.05
+ },
+ "volume_template_baseline": {
+  "n": 29,
+  "distance_pct": 100.0,
+  "time_pct": 100.0,
+  "roads_named_mean": 3.24,
+  "words_mean": 72.31
+ },
+ "seconds_per_explanation_median": 5.9,
+ "output_tokens_per_explanation_median": 91,
+ "first_try_problems": [
+  {
+   "id": "mh05#r1",
+   "problems": "number not in the facts: '6.2 km'"
+  },
+  {
+   "id": "mh05#r3",
+   "problems": "number not in the facts: '6.2 km'"
+  },
+  {
+   "id": "mh06#r3",
+   "problems": "number not in the facts: '3.0 km'"
+  },
+  {
+   "id": "sl01#r1",
+   "problems": "number not in the facts: '220 m'"
+  },
+  {
+   "id": "sl01#r3",
+   "problems": "number not in the facts: '220 m'"
+  },
+  {
+   "id": "sl06#r2",
+   "problems": "number not in the facts: '220 m'"
+  },
+  {
+   "id": "cq04#r3",
+   "problems": "number not in the facts: '26.0 km'"
+  }
+ ]
+}

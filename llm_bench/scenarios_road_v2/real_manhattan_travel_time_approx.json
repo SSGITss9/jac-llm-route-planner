@@ -1,0 +1,71 @@
+{
+ "set": "v2",
+ "id": "real_manhattan_travel_time_approx",
+ "kind": "real",
+ "condition": "approx",
+ "question": {
+  "map": "Manhattan, New York",
+  "intersections": 4552,
+  "road_segments": 9782,
+  "cost": "free-flow travel time",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Many route queries will be answered (one-off preparation already done), and a route may be up to 5% longer than the best one on average.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   {
+    "algorithm": "Dijkstra",
+    "median_ms_per_query": 1.142,
+    "p90_ms_per_query": 1.65,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 2703.0
+   },
+   {
+    "algorithm": "Bidirectional Dijkstra",
+    "median_ms_per_query": 1.071,
+    "p90_ms_per_query": 1.948,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 1924.5
+   },
+   {
+    "algorithm": "A*",
+    "median_ms_per_query": 0.906,
+    "p90_ms_per_query": 1.469,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 1633.5
+   },
+   {
+    "algorithm": "Contraction hierarchies",
+    "median_ms_per_query": 0.646,
+    "p90_ms_per_query": 0.776,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 211.0
+   },
+   {
+    "algorithm": "Weighted A* (w=2)",
+    "median_ms_per_query": 0.367,
+    "p90_ms_per_query": 0.751,
+    "routes_optimal_pct": 66.7,
+    "mean_gap_to_best_pct": 2.73,
+    "median_nodes_settled": 560.0
+   }
+  ]
+ },
+ "reference": {
+  "winner": "Weighted A* (w=2)",
+  "runner_up": "Contraction hierarchies",
+  "clear": true,
+  "paired_win_share": 0.867,
+  "medians_ms": {
+   "Weighted A* (w=2)": 0.367,
+   "Contraction hierarchies": 0.646,
+   "A*": 0.906,
+   "Bidirectional Dijkstra": 1.071,
+   "Dijkstra": 1.142
+  }
+ },
+ "counterfactual": {}
+}

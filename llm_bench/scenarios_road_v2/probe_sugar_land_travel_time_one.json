@@ -1,0 +1,35 @@
+{
+ "set": "v2",
+ "id": "probe_sugar_land_travel_time_one",
+ "kind": "probe",
+ "condition": "one",
+ "question": {
+  "map": "Sugar Land, Texas",
+  "intersections": 5844,
+  "road_segments": 13731,
+  "cost": "free-flow travel time",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Only one route query will be answered, and nothing is prepared in advance, so any one-off preparation (such as building the contraction hierarchy) counts in full.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   "A*",
+   "Bidirectional Dijkstra",
+   "Contraction hierarchies",
+   "Dijkstra"
+  ],
+  "note": "No measurements are given. Answer from what you know."
+ },
+ "reference": {
+  "winner": "A*",
+  "runner_up": "Bidirectional Dijkstra",
+  "clear": false,
+  "paired_win_share": 0.6,
+  "medians_ms": {
+   "A*": 0.715,
+   "Bidirectional Dijkstra": 1.012,
+   "Dijkstra": 1.119,
+   "Contraction hierarchies": 93.171
+  }
+ },
+ "counterfactual": {}
+}

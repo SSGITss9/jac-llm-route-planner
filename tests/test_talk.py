@@ -175,3 +175,75 @@ def test_sequence_and_ending_up_cues():
     assert q.keep_order and q.destination == "C"
     q = T.apply_trip_cues(r(destination="C", stops=["B"]), "From A visit B, ending up at C")
     assert q.destination == "C" and q.stops == ["B"]
+
+
+# --- 2.5 adjudication: three false rejections fixed, and the strict (exact-match) baseline ---
+
+def _plain_facts(dist_m=9149.0, warnings=()):
+    return {"origin": {"label": "A"}, "destination": {"label": "B"}, "distance_m": dist_m, "distance_km": dist_m / 1000,
+            "travel_time_s": 750.0, "travel_time_min": 12.5, "steps": [], "main_roads": [], "alternatives": [],
+            "method_reason": "", "warnings": list(warnings)}
+
+
+def test_rounding_from_the_displayed_facts_is_accepted():
+    f = _plain_facts()                                   # displayed as 9.15 km, so "9.2 km" is a fair rounding
+    assert T.verify_explanation("The trip is 9.2 km.", f)["ok"]
+    assert T.verify_explanation("The trip is 9.15 km.", f)["ok"]
+    assert not T.verify_explanation("The trip is 9.3 km.", f)["ok"]
+
+
+def test_a_number_quoted_from_a_warning_must_match_it():
+    f = _plain_facts(warnings=["'B' is 228 m from the nearest road point used for routing."])
+    assert T.verify_explanation("Note that B is 228 m from the nearest road point.", f)["ok"]
+    assert not T.verify_explanation("Note that B is 220 m from the nearest road point.", f)["ok"]
+
+
+def test_naming_the_fixed_end_first_is_not_a_wrong_order(city):
+    req = {"city": KEY, "origin": "Corner Cafe", "destination": "", "optimise": "fastest", "alternatives": 0,
+           "stops": ["M1", "Main St"], "return_to_start": False, "keep_order": False}
+    a = T.answer("trip", parse_fn=lambda t: req, explain_fn=None)
+    order = a.facts["stops_in_order"]
+    f = T.P.facts_for_check(a.facts)
+    ok = f"The route starts at {order[0]} and ends at {order[2]}, visiting {order[1]} along the way."
+    assert T.verify_explanation(ok, f)["ok"]
+    swapped = f"Visit {order[2]}, then {order[1]}."
+    assert not T.verify_explanation(swapped, f)["ok"]
+
+
+def test_strict_mode_demands_the_displayed_number_exactly():
+    f = _plain_facts()
+    assert T.verify_explanation("The trip is 9.15 km and takes 12.5 min.", f, strict=True)["ok"]
+    assert not T.verify_explanation("The trip is 9.2 km.", f, strict=True)["ok"]       # rounded: strict says no
+    assert not T.verify_explanation("The trip takes about 13 minutes.", f, strict=True)["ok"]
+    assert T.verify_explanation("The trip is 9.2 km.", f)["ok"]                        # tolerant mode still yes
+
+
+def test_from_start_to_end_then_visits_is_not_a_wrong_order(city):
+    req = {"city": KEY, "origin": "Corner Cafe", "destination": "", "optimise": "fastest", "alternatives": 0,
+           "stops": ["M1", "Main St"], "return_to_start": False, "keep_order": False}
+    a = T.answer("trip", parse_fn=lambda t: req, explain_fn=None)
+    o = a.facts["stops_in_order"]
+    f = T.P.facts_for_check(a.facts)
+    assert T.verify_explanation(f"Drive from {o[0]} to {o[2]}, visiting {o[1]} on the way.", f)["ok"]
+    assert T.verify_explanation(f"Drive from {o[0]} to {o[2]} via {o[1]}.", f)["ok"]
+    assert not T.verify_explanation(f"Drive from {o[0]}, then {o[2]}, then {o[1]}.", f)["ok"]
+
+
+# --- 2.5 round 2 gaps (found out of sample, fixed afterwards) ---
+
+def test_half_way_display_values_may_round_either_way():
+    f = {"origin": {"label": "A"}, "destination": {"label": "B"}, "distance_m": 6250.4, "distance_km": 6.25,
+         "travel_time_s": 546.0, "travel_time_min": 9.1, "steps": [], "main_roads": [], "alternatives": [],
+         "method_reason": "", "warnings": []}
+    assert T.verify_explanation("The trip is 6.2 km.", f)["ok"]
+    assert T.verify_explanation("The trip is 6.3 km.", f)["ok"]
+    assert not T.verify_explanation("The trip is 6.1 km.", f)["ok"]
+
+
+def test_a_misspelt_place_name_is_rejected():
+    f = {"origin": {"label": "Ciqikou (磁器口)"}, "destination": {"label": "Chaotianmen (朝天门)"},
+         "distance_m": 19470.0, "distance_km": 19.47, "travel_time_s": 1134.0, "travel_time_min": 18.9,
+         "steps": [], "main_roads": [], "alternatives": [], "method_reason": "", "warnings": []}
+    assert T.verify_explanation("From Ciqikou to Chaotianmen (朝天门), 19.5 km.", f)["ok"]
+    bad = T.verify_explanation("From Ciqikou to Chaotanmen (朝天门), 19.5 km.", f)
+    assert not bad["ok"] and any("Chaotanmen" in p for p in bad["problems"])

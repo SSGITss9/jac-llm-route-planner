@@ -1,0 +1,291 @@
+{
+ "label": "talk_cases_trips_holdout2_rules",
+ "cases": 22,
+ "route_cases": 20,
+ "refusal_cases": 2,
+ "end_to_end_correct_pct": 9.1,
+ "route_requests_correct_pct": 0.0,
+ "parsed_by_model_pct": 0.0,
+ "model_parse_correct_pct": 0.0,
+ "field_accuracy_pct": {
+  "city": 95.0,
+  "origin": 15.0,
+  "destination": 30.0,
+  "optimise": 100.0,
+  "alternatives": 100.0,
+  "stops": 5.0,
+  "return_to_start": 85.0,
+  "keep_order": 80.0
+ },
+ "trip_requests_correct_pct": 0.0,
+ "refusals_correct_pct": 100.0,
+ "explained_by_model_first_try_pct": 0.0,
+ "explained_by_model_after_retry_pct": 0.0,
+ "explained_by_template_pct": 100.0,
+ "explanations_verified_pct": 100.0,
+ "seconds_per_request_median": 0.06,
+ "seconds_per_model_call_median": null,
+ "output_tokens_per_call_median": null,
+ "model_reading_correct_pct": null,
+ "cue_rules_changed": [],
+ "undone_by_cue_rules": [],
+ "crashes": 0,
+ "wrong": [
+  {
+   "id": "tj01",
+   "tags": [
+    "trip",
+    "end_at"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj02",
+   "tags": [
+    "trip",
+    "return",
+    "loop_phrase"
+   ],
+   "fields": {
+    "origin": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj03",
+   "tags": [
+    "trip",
+    "keep_order",
+    "first_then"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false,
+    "keep_order": false
+   }
+  },
+  {
+   "id": "tj04",
+   "tags": [
+    "trip",
+    "shortest",
+    "open_end"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj05",
+   "tags": [
+    "trip",
+    "keep_order",
+    "open_end"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj06",
+   "tags": [
+    "trip",
+    "keep_order",
+    "arrows",
+    "lowercase"
+   ],
+   "fields": {
+    "destination": false,
+    "stops": false,
+    "keep_order": false
+   }
+  },
+  {
+   "id": "tj07",
+   "tags": [
+    "trip",
+    "keep_order",
+    "numbered_list"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj08",
+   "tags": [
+    "trip",
+    "finish_at"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj09",
+   "tags": [
+    "trip",
+    "return",
+    "start_listed_last"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false,
+    "return_to_start": false
+   }
+  },
+  {
+   "id": "tj10",
+   "tags": [
+    "trip",
+    "wrap_up_at",
+    "uncovered_cue"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj11",
+   "tags": [
+    "trip",
+    "open_end"
+   ],
+   "fields": {
+    "origin": false
+   }
+  },
+  {
+   "id": "tj12",
+   "tags": [
+    "trip",
+    "return",
+    "come_home"
+   ],
+   "fields": {
+    "origin": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj13",
+   "tags": [
+    "trip",
+    "return",
+    "the_station"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false,
+    "return_to_start": false
+   }
+  },
+  {
+   "id": "tj14",
+   "tags": [
+    "trip",
+    "keep_order",
+    "hindi_english",
+    "uncovered_cue"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false,
+    "keep_order": false
+   }
+  },
+  {
+   "id": "tj15",
+   "tags": [
+    "trip",
+    "shortest",
+    "past_phrase"
+   ],
+   "fields": {
+    "origin": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj16",
+   "tags": [
+    "trip",
+    "order_free_said"
+   ],
+   "fields": {
+    "stops": false
+   }
+  },
+  {
+   "id": "tj17",
+   "tags": [
+    "trip",
+    "chinese",
+    "return"
+   ],
+   "fields": {
+    "city": false,
+    "origin": false,
+    "stops": false,
+    "return_to_start": false
+   }
+  },
+  {
+   "id": "tj18",
+   "tags": [
+    "trip",
+    "chinese",
+    "keep_order",
+    "no_from"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false,
+    "keep_order": false
+   }
+  },
+  {
+   "id": "tj19",
+   "tags": [
+    "trip",
+    "open_end",
+    "negated_return"
+   ],
+   "fields": {
+    "origin": false,
+    "destination": false,
+    "stops": false
+   }
+  },
+  {
+   "id": "tj20",
+   "tags": [
+    "trip",
+    "shortest"
+   ],
+   "fields": {
+    "destination": false,
+    "stops": false
+   }
+  }
+ ]
+}

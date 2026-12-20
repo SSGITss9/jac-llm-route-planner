@@ -57,14 +57,14 @@ def load_done(path: Path) -> set[tuple[str, int]]:
     return done
 
 
-def call_advisor(env: dict, scenario: Path, timeout: int, jac: str) -> dict:
+def call_advisor(env: dict, scenario: Path, timeout: int, jac: str, script: str = "advisor.jac") -> dict:
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "result.json"
         env = {**env, "ADVISOR_INPUT": str(scenario), "ADVISOR_RESULT_JSON": str(out)}
         t0 = time.monotonic()
         try:
             proc = subprocess.run(
-                [jac, "run", "advisor.jac"], cwd=str(SANDBOX), env=env,
+                [jac, "run", script], cwd=str(SANDBOX), env=env,
                 capture_output=True, text=True, timeout=timeout,
             )
         except subprocess.TimeoutExpired:
@@ -94,14 +94,23 @@ def main() -> None:
     ap.add_argument("--api-base", default="", help="override the backend address")
     ap.add_argument("--cooldown", type=int, default=240, help="pause after a local timeout (seconds)")
     ap.add_argument("--max-calls", type=int, default=0, help="stop after this many calls (0 = no limit)")
+    ap.add_argument("--suite", default="graphs", choices=["graphs", "road"],
+                    help="graphs = the v1-v3 synthetic set; road = Phase 2.2 road-map questions (probes run once)")
+    ap.add_argument("--road-set", default="v1", choices=["v1", "v2"], help="road question set (v2: CH build fields only on one-query questions)")
+    ap.add_argument("--road-format", default="pick_first", choices=["pick_first", "reason_first"],
+                    help="road answer format; reason_first writes the reason before the pick (v3 runs)")
+    ap.add_argument("--temperature", default="", help="road suite only: temperature sent with every call (v4 runs, e.g. 0)")
     args = ap.parse_args()
 
-    scen_dir = HERE / "scenarios"
+    road = args.suite == "road"
+    scen_dir = HERE / (("scenarios_road" if args.road_set == "v1" else "scenarios_road_v2") if road else "scenarios")
     files = sorted(scen_dir.glob("*.json"))
     if not files:
         raise SystemExit("No scenarios. Run: .venv/bin/python llm_bench/make_scenarios.py")
     ids = [f.stem for f in files]
-    wanted = PILOT if args.pilot else ([s for s in args.only.split(",") if s] or ids)
+    pilot = ["real_manhattan_length_many", "cf_pune_central_length_many", "real_chongqing_core_travel_time_one",
+             "probe_manhattan_length_many"] if road else PILOT
+    wanted = pilot if args.pilot else ([s for s in args.only.split(",") if s] or ids)
     missing = [s for s in wanted if s not in ids]
     if missing:
         raise SystemExit(f"Unknown scenarios: {missing}")
@@ -113,6 +122,9 @@ def main() -> None:
     env.update({"ADVISOR_MODE": "auto", "BYLLM_MODEL": model, "BYLLM_TIMEOUT": str(timeout - 20),
                 "ADVISOR_PROMPT": args.prompt})
     env.setdefault("LLM_KEEP_ALIVE", "2m")
+    env["ROAD_FORMAT"] = args.road_format
+    if args.temperature != "":
+        env["ROAD_TEMPERATURE"] = args.temperature
     if args.backend == "lmstudio":
         base = args.api_base or "http://localhost:1234/v1"
         env.update({"BYLLM_API_BASE": base, "OPENAI_API_BASE": base,
@@ -125,9 +137,14 @@ def main() -> None:
     results_dir = HERE / "results"
     results_dir.mkdir(exist_ok=True)
     tag = "" if args.prompt == "v1" else f".{args.prompt}"
-    out_path = results_dir / f"{safe_name(model)}{tag}{'.pilot' if args.pilot else ''}.jsonl"
+    if road:
+        think = "_think-off" if os.environ.get("THINK", "").strip().lower() == "off" else ""
+        out_path = results_dir / f"road_{'' if args.road_set == 'v1' else 'v2_'}{'rf_' if args.road_format == 'reason_first' else ''}{('t' + args.temperature.replace('.', 'p') + '_') if args.temperature != '' else ''}{safe_name(model)}{think}{'.pilot' if args.pilot else ''}.jsonl"
+    else:
+        out_path = results_dir / f"{safe_name(model)}{tag}{'.pilot' if args.pilot else ''}.jsonl"
     done = load_done(out_path)
-    todo = [(sid, r) for r in range(1, repeats + 1) for sid in wanted if (sid, r) not in done]
+    todo = [(sid, r) for r in range(1, repeats + 1) for sid in wanted if (sid, r) not in done
+            and not (road and sid.startswith("probe_") and r > 1)]          # probes: one run each
     print(f"{model} (prompt {args.prompt}): {len(todo)} calls to run ({len(done)} already done) -> {out_path}", flush=True)
 
     keep_alive_s = 120
@@ -144,7 +161,8 @@ def main() -> None:
             if wait:
                 print(f"    transient error, waiting {wait}s ...", flush=True)
                 time.sleep(wait)
-            res = call_advisor(env, scen_dir / f"{sid}.json", timeout, jac)
+            res = call_advisor(env, scen_dir / f"{sid}.json", timeout, jac,
+                               "llm_bench/road_advisor.jac" if road else "advisor.jac")
             calls += 1
             err = res.get("error", "")
             if res["outcome"] == "error" and args.backend == "gemini" and QUOTA.search(err):
@@ -169,7 +187,7 @@ def main() -> None:
         if res["outcome"] == "quota":
             print("Gemini quota exhausted; stopping. Re-run later to continue.")
             break
-    print(f"Done. Score with: .venv/bin/python llm_bench/score_bench.py")
+    print(f"Done. Score with: .venv/bin/python llm_bench/{('score_road.py --set ' + args.road_set + ('rf' if args.road_format == 'reason_first' else '') + (('t' + args.temperature.replace('.', 'p')) if args.temperature != '' else '')) if road else 'score_bench.py'}")
 
 
 if __name__ == "__main__":

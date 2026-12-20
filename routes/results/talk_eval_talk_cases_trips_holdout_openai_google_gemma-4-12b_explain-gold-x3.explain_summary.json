@@ -1,0 +1,82 @@
+{
+ "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b_explain-gold-x3",
+ "file": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b_explain-gold-x3.jsonl",
+ "explanations": 30,
+ "requests": 10,
+ "failed_rows": 0,
+ "model_call_errors": 0,
+ "first_try_accepted": {
+  "k": 29,
+  "n": 30,
+  "pct": 96.7,
+  "ci95": [
+   83.3,
+   99.4
+  ]
+ },
+ "accepted_after_retry": {
+  "k": 1,
+  "n": 30,
+  "pct": 3.3,
+  "ci95": [
+   0.6,
+   16.7
+  ]
+ },
+ "template_used": {
+  "k": 0,
+  "n": 30,
+  "pct": 0.0,
+  "ci95": [
+   0.0,
+   11.4
+  ]
+ },
+ "shown_verified": {
+  "k": 30,
+  "n": 30,
+  "pct": 100.0,
+  "ci95": [
+   88.6,
+   100.0
+  ]
+ },
+ "first_try_passes_strict": {
+  "k": 3,
+  "n": 30,
+  "pct": 10.0,
+  "ci95": [
+   3.5,
+   25.6
+  ]
+ },
+ "first_try_passes_current_checker": {
+  "k": 30,
+  "n": 30,
+  "pct": 100.0,
+  "ci95": [
+   88.6,
+   100.0
+  ]
+ },
+ "volume_model_shown": {
+  "n": 30,
+  "distance_pct": 100.0,
+  "time_pct": 100.0,
+  "free_flow_pct": 100.0,
+  "roads_named_mean": 5.1,
+  "stops_named_share_trips": 1.0,
+  "warnings_named_share": 1.0,
+  "words_mean": 69.9
+ },
+ "volume_template_baseline": {
+  "n": 10,
+  "distance_pct": 100.0,
+  "time_pct": 100.0,
+  "roads_named_mean": 5.5,
+  "words_mean": 140
+ },
+ "seconds_per_explanation_median": 2.75,
+ "output_tokens_per_explanation_median": 107.0,
+ "first_try_problems": []
+}

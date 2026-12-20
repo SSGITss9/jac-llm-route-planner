@@ -1,0 +1,63 @@
+{
+ "id": "real_chongqing_core_travel_time_approx",
+ "kind": "real",
+ "condition": "approx",
+ "question": {
+  "map": "Chongqing (urban core)",
+  "intersections": 38728,
+  "road_segments": 80225,
+  "cost": "free-flow travel time",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Many route queries will be answered (one-off preparation already done), and a route may be up to 5% longer than the best one on average.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   {
+    "algorithm": "Dijkstra",
+    "median_ms_per_query": 13.652,
+    "p90_ms_per_query": 21.534,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 23286.5
+   },
+   {
+    "algorithm": "Bidirectional Dijkstra",
+    "median_ms_per_query": 7.428,
+    "p90_ms_per_query": 14.045,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 10864.0
+   },
+   {
+    "algorithm": "A*",
+    "median_ms_per_query": 5.477,
+    "p90_ms_per_query": 12.926,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 8054.0
+   },
+   {
+    "algorithm": "Contraction hierarchies",
+    "median_ms_per_query": 3.074,
+    "p90_ms_per_query": 3.681,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 496.0,
+    "one_off_build_s": 8.005,
+    "build_included_in_query_time": false
+   }
+  ]
+ },
+ "reference": {
+  "winner": "Contraction hierarchies",
+  "runner_up": "A*",
+  "clear": true,
+  "paired_win_share": 0.833,
+  "medians_ms": {
+   "Contraction hierarchies": 3.074,
+   "A*": 5.477,
+   "Bidirectional Dijkstra": 7.428,
+   "Dijkstra": 13.652
+  }
+ },
+ "counterfactual": {}
+}

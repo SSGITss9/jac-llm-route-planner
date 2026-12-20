@@ -23,6 +23,7 @@ INCLUDE = [
     "workbench.py", "benchmark.py", "advisor.jac",
     "nx_extensions/*.py",
     "routes/*.py", "routes/planner_talk.jac", "routes/talk_cases.json", "routes/talk_cases_trips_holdout.json",
+    "routes/talk_cases_trips_holdout2.json",
     "routes/THIRD_PARTY_NOTICES.md",
     "routes/tsp/*.py", "routes/tsp/README.md", "routes/tsp/THIRD_PARTY_NOTICES.md",
     "routes/tsp/data/berlin52.tsp", "routes/tsp/data/eilA101.vrp",
@@ -30,8 +31,13 @@ INCLUDE = [
     "routes/tsp/results/tsp_results.json",
     "routes/results/road_*.json", "routes/results/lade_study_summary.json",
     "routes/results/talk_eval_*.jsonl", "routes/results/talk_eval_*.summary.json",
-    "llm_bench/*.py", "llm_bench/README.md", "llm_bench/scenarios/*.json",
+    "routes/results/talk_eval_*.explain_rows.csv", "routes/results/talk_eval_*.explain_summary.json",
+    "routes/results/rating/*.py", "routes/results/rating/*.json",      # human ratings (section 5, Table 4)
+    "routes/results/rating2/*.py", "routes/results/rating2/*.json",
+    "llm_bench/*.py", "llm_bench/*.jac", "llm_bench/README.md", "llm_bench/scenarios/*.json",
+    "llm_bench/scenarios_road/*.json", "llm_bench/scenarios_road_v2/*.json",
     "llm_bench/results/summary.csv", "llm_bench/results/summary.json", "llm_bench/results/*.jsonl",
+    "llm_bench/results/road_*summary.csv", "llm_bench/results/road_*summary.json", "llm_bench/results/road_*mcnemar.csv",
     "static/index.html", "static/map.html", "static/map.js", "static/map.css",
     "static/vendor/leaflet/*", "static/vendor/leaflet/images/*",
     "tests/*.py",
@@ -41,10 +47,11 @@ NEVER = [
     "routes/maps/*", "routes/tsp/data/lade/*", "stack/*", "tests/test_stack_failure_map.py",
     "routes/results/*_days.csv", "routes/results/talk_last.json", "static/*_places_en.json",
     "llm_bench/results/archive/*", "llm_bench/results/*pilot*",
+    "*.pre[0-9]*", "*.pre_*",   # backups made before an edit (talk.py.pre32, run_bench.py.pre_v4)
 ]
 # Files written by the release itself (source in release/ -> path in the repository)
 FROM_RELEASE = {
-    "README.md": "README.md", "LICENSE": "LICENSE", "pyproject.toml": "pyproject.toml",
+    "README.md": "README.md", "LICENSE": "LICENSE", "CITATION.cff": "CITATION.cff", "SECURITY.md": "SECURITY.md", "pyproject.toml": "pyproject.toml",
     "ci.yml": ".github/workflows/ci.yml", "gitignore": ".gitignore", "export_release.py": "tools/export_release.py",
 }
 SECRET = re.compile(r"(AIza[0-9A-Za-z_\-]{20,}|sk-[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|"

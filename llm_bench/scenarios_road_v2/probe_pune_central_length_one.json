@@ -1,0 +1,35 @@
+{
+ "set": "v2",
+ "id": "probe_pune_central_length_one",
+ "kind": "probe",
+ "condition": "one",
+ "question": {
+  "map": "Pune (central)",
+  "intersections": 15879,
+  "road_segments": 36858,
+  "cost": "distance (m)",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Only one route query will be answered, and nothing is prepared in advance, so any one-off preparation (such as building the contraction hierarchy) counts in full.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   "A*",
+   "Bidirectional Dijkstra",
+   "Contraction hierarchies",
+   "Dijkstra"
+  ],
+  "note": "No measurements are given. Answer from what you know."
+ },
+ "reference": {
+  "winner": "A*",
+  "runner_up": "Bidirectional Dijkstra",
+  "clear": true,
+  "paired_win_share": 1.0,
+  "medians_ms": {
+   "A*": 1.055,
+   "Bidirectional Dijkstra": 2.983,
+   "Dijkstra": 3.724,
+   "Contraction hierarchies": 485.574
+  }
+ },
+ "counterfactual": {}
+}

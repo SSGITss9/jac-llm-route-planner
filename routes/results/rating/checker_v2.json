@@ -1,0 +1,650 @@
+{
+ "R01": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '6.1 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R02": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "number not in the facts: '220 m'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '25.1 km'",
+   "number not in the facts: '220 m'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R03": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '3.4 km'",
+   "number not in the facts: '2.5 km'",
+   "number not in the facts: '350 m'",
+   "number not in the facts: '150 m'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "accept"
+ },
+ "R04": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '9.1 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R05": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '280 m'",
+   "number not in the facts: '3.0 km'",
+   "number not in the facts: '220 m'",
+   "number not in the facts: '3.6 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R06": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '31.7 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R07": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '15.0 km'",
+   "number not in the facts: '6.8 km'",
+   "number not in the facts: '1.8 km'",
+   "number not in the facts: '1.7 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R08": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '3.4 km'",
+   "number not in the facts: '2.5 km'",
+   "number not in the facts: '350 m'",
+   "number not in the facts: '150 m'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R09": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '20.1 km'",
+   "number not in the facts: '2.2 km'",
+   "number not in the facts: '3.8 km'",
+   "number not in the facts: '2.7 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R10": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '5.2 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R11": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '9.2 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R12": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '860 m'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R13": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '18.1 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R14": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '25.1 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R15": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "road not on this route: 'Shangqingssi Road'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '18.1 km'",
+   "road not on this route: 'Shangqingssi Road'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R16": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '6.3 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R17": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '2.8 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R18": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '2.5 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R19": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '1.1 km'",
+   "number not in the facts: '805.2 m'",
+   "number not in the facts: '392.4 m'",
+   "number not in the facts: '2.8 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R20": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '31.7 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "accept"
+ },
+ "R21": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '1.3 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R22": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '9.2 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R23": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '0.9 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R24": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '14.3 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R25": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '1.3 km'",
+   "number not in the facts: '270 m'",
+   "number not in the facts: '800 m'",
+   "number not in the facts: '270 m'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R26": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '13.8 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R27": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '25.1 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R28": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '6.1 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R29": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '25.1 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R30": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '31.7 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "accept"
+ },
+ "R31": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '9.1 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R32": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "number not in the facts: '8.1 minutes'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '5.9 km'",
+   "number not in the facts: '8.1 minutes'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R33": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '9.1 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R34": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '6.9 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "accept"
+ },
+ "R35": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '20.0 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R36": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '6.2 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R37": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '3.4 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R38": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '550 m'",
+   "number not in the facts: '2.7 km'",
+   "number not in the facts: '3.4 km'",
+   "number not in the facts: '230 m'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R39": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '3.1 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R40": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '9.2 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R41": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "road not on this route: 'Honghi Road'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '19.5 km'",
+   "road not on this route: 'Honghi Road'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R42": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '3.4 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R43": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "accept",
+  "problems_strict": [],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R44": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '25.4 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R45": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '7.6 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R46": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '5.2 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R47": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '6.9 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "accept"
+ },
+ "R48": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '38.6 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R49": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '6.2 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R50": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "number not in the facts: '220 m'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '25.1 km'",
+   "number not in the facts: '220 m'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R51": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '3.4 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R52": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '2.7 km'",
+   "number not in the facts: '520 m'",
+   "number not in the facts: '990 m'",
+   "number not in the facts: '330 m'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R53": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "number not in the facts: '900 m'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '900 m'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R54": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "accept",
+  "problems_strict": [],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R55": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '9.2 km'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R56": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '2.8 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R57": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "road not on this route: 'Avenue_Park Avenue'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '9.9 km'",
+   "road not on this route: 'Avenue_Park Avenue'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R58": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "road not on this route: 'Honghi Road'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '19.5 km'",
+   "road not on this route: 'Honghi Road'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ },
+ "R59": {
+  "checker_v2": "accept",
+  "problems_v2": [],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '18.1 km'"
+  ],
+  "checker_runtime": "accept",
+  "checker_now": "accept"
+ },
+ "R60": {
+  "checker_v2": "reject",
+  "problems_v2": [
+   "number not in the facts: '900 m'"
+  ],
+  "strict": "reject",
+  "problems_strict": [
+   "number not in the facts: '900 m'"
+  ],
+  "checker_runtime": "reject",
+  "checker_now": "reject"
+ }
+}

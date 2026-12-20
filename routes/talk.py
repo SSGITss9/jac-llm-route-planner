@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from typing import Any, Callable
 
 from routes import planner as P
@@ -278,6 +278,16 @@ def _check_stop_order(text: str, facts: dict) -> str | None:
     # the order of the given list may legitimately be quoted after words like "given"/"instead of"
     cut = re.search(r"\b(given|instead of|rather than|original order|you listed)\b", low)
     scope = low[:cut.start()] if cut else low
+    # "starts at A and ends at D, visiting B and C" names the fixed end early: mask such mentions
+    for label in order:
+        for v in _name_variants(label):
+            scope = re.sub(r"\b(?:ends?|ending|finish(?:es|ing)?|returns?|returning|back)\s+(?:up\s+)?(?:at|in|to)\s+"
+                           + re.escape(v.lower()), lambda m: " " * len(m.group(0)), scope)
+    # "from A to D, visiting B and C" / "from A to D via B and C": the "to D" names the end, not a visit
+    if order:
+        for v in _name_variants(order[-1]):
+            scope = re.sub(r"(\bfrom\b[^.;]{0,120}?)\bto\s+(?:the\s+)?" + re.escape(v.lower()),
+                           lambda m: m.group(1) + " " * (len(m.group(0)) - len(m.group(1))), scope)
     positions = []
     for label in order[1:]:                   # the start is fixed; check the stops after it
         hits = [scope.find(v.lower()) for v in _name_variants(label) if scope.find(v.lower()) >= 0]
@@ -327,8 +337,32 @@ def _allowed_values(facts: dict) -> dict[str, list[float]]:
         plain.append(facts["nodes_settled"])
     for w in facts.get("warnings", []):        # e.g. "2 places are called ..." may be paraphrased
         plain += [float(x) for x in re.findall(r"\d+(?:\.\d+)?", w)]
+        dist_m += [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*m\b", w)]
+        dist_m += [1000 * float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*km\b", w)]
     pct = [facts["saving_vs_given_order_pct"]] if facts.get("trip") else []
     return {"dist_m": dist_m, "time_s": time_s, "speed": speed, "ms": ms, "plain": plain, "pct": pct}
+
+
+def _round(x: float, decimals: int, mode: str) -> float:
+    from decimal import Decimal, ROUND_HALF_UP, ROUND_HALF_DOWN
+    r = ROUND_HALF_UP if mode == "up" else ROUND_HALF_DOWN
+    return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-decimals), rounding=r))
+
+
+def _half_up(x: float, decimals: int) -> float:
+    from decimal import Decimal, ROUND_HALF_UP
+    return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP))
+
+
+# how the planner's facts are displayed: a number rounded from that display is also accepted
+_DISPLAY_DECIMALS = {1000.0: 2, 60.0: 1}
+
+
+def _exact(value: float, candidates: list[float], unit_scale: float, decimals: int) -> bool:
+    """Strict (VERITYGATE-style) match: the stated number must equal a candidate exactly as the
+    planner displays it (km to 2 decimals, minutes to 1, metres and seconds whole), with no further rounding."""
+    d = _DISPLAY_DECIMALS.get(unit_scale, 0)
+    return decimals == d and any(abs(_half_up(c / unit_scale, d) - value) < 1e-9 for c in candidates)
 
 
 def _close(value: float, candidates: list[float], unit_scale: float, decimals: int) -> bool:
@@ -341,15 +375,49 @@ def _close(value: float, candidates: list[float], unit_scale: float, decimals: i
         shown = c / unit_scale
         if abs(shown - value) <= tol or (decimals == 0 and abs(round(shown) - value) < 1e-9):
             return True
+        d = _DISPLAY_DECIMALS.get(unit_scale)
+        if d is not None and 0 <= decimals < d:
+            disp = _half_up(shown, d)
+            # a displayed value exactly half-way (6.25) may be rounded either way (6.3 or 6.2)
+            if any(abs(_round(disp, decimals, mode) - value) < 1e-9 for mode in ("up", "down")):
+                return True
     return False
 
 
-def verify_explanation(text: str, facts: dict) -> dict[str, Any]:
+def _misspelt_places(text: str, facts: dict) -> list[str]:
+    """Capitalised words that nearly, but not exactly, spell a word of a place or road of this
+    route or trip ("Chaotanmen" for Chaotianmen). Word by word, so a shortened name
+    ("Shreemant Dagdusheth Halwai Ganpati") or a name followed by other words is not flagged."""
+    import difflib
+    labels = [facts.get("origin", {}).get("label", ""), facts.get("destination", {}).get("label", "")]
+    labels += list(facts.get("stops_in_order", [])) + list(facts.get("stops_given", []))
+    roads = [s.get("road", "") for s in facts.get("steps", [])]
+    for leg in facts.get("legs", []):
+        roads += [s.get("road", "") for s in leg.get("steps", [])]
+        roads += [r.get("road", "") for r in leg.get("main_roads", [])]
+    roads += [r.get("road", "") for r in facts.get("main_roads", [])]
+    vocab = {w.lower() for n in labels + roads for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", n or "")}
+    place_words = {w.lower() for n in labels for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", (n or "").split(" (")[0])}
+    problems = set()
+    for w in re.findall(r"\b[A-Z][A-Za-z'’-]*", text):
+        wl = re.sub(r"(?:'s|’s)$", "", w.lower()).strip("'’-")
+        if len(wl) < 6 or wl in vocab or wl.rstrip("s") in vocab:
+            continue
+        close = difflib.get_close_matches(wl, place_words, n=1, cutoff=0.85)
+        if close:
+            problems.add(f"name misspelt: '{w}' (the planner has '{close[0].capitalize()}')")
+    return sorted(problems)
+
+
+def verify_explanation(text: str, facts: dict, strict: bool = False) -> dict[str, Any]:
     """Check every number and road name in `text` against `facts`.
 
     Returns {"ok", "numbers_checked", "problems"}. Numbers that are part of a road name
-    ("6th Avenue", "G65", "West 42nd Street") are not counted as quantities."""
+    ("6th Avenue", "G65", "West 42nd Street") are not counted as quantities.
+    strict=True is the exact-match baseline: distances and times must be stated exactly as the
+    planner displays them (no rounding); names and stop order are checked as usual."""
     allowed = _allowed_values(facts)
+    close = _exact if strict else _close
     road_texts = [s["road"] for s in facts.get("steps", [])] + [facts["origin"]["label"], facts["destination"]["label"]]
     road_texts += list(facts.get("stops_given", []))
     names_lower = " | ".join(road_texts).lower()
@@ -368,15 +436,15 @@ def verify_explanation(text: str, facts: dict) -> dict[str, Any]:
         value = float(raw.replace(",", ""))
         decimals = len(raw.split(".")[1]) if "." in raw else 0
         if unit in ("km", "kilometer", "kilometers", "kilometre", "kilometres"):
-            ok = _close(value, allowed["dist_m"], 1000.0, decimals)
+            ok = close(value, allowed["dist_m"], 1000.0, decimals)
         elif unit in ("m", "meter", "meters", "metre", "metres"):
-            ok = _close(value, allowed["dist_m"], 1.0, decimals) or _close(value, allowed["dist_m"], 1.0, -1)
+            ok = close(value, allowed["dist_m"], 1.0, decimals) or (not strict and _close(value, allowed["dist_m"], 1.0, -1))
         elif unit.startswith(("minute", "min")):
-            ok = _close(value, allowed["time_s"], 60.0, decimals)
+            ok = close(value, allowed["time_s"], 60.0, decimals)
         elif unit in ("s", "sec", "secs", "second", "seconds"):
-            ok = _close(value, allowed["time_s"], 1.0, decimals)
+            ok = close(value, allowed["time_s"], 1.0, decimals)
         elif unit.startswith(("hour", "hr")) or unit == "h":
-            ok = _close(value, allowed["time_s"], 3600.0, decimals)
+            ok = close(value, allowed["time_s"], 3600.0, decimals)
         elif unit in ("km/h", "kph", "kmh"):
             ok = _close(value, allowed["speed"], 1.0, decimals)
         elif unit in ("ms", "millisecond", "milliseconds"):
@@ -395,6 +463,7 @@ def verify_explanation(text: str, facts: dict) -> dict[str, Any]:
         tails = [" ".join(words[i:]).lower() for i in range(len(words) - 1)]
         if not any(t in names_lower for t in tails):
             problems.append(f"road not on this route: '{road}'")
+    problems += _misspelt_places(text, facts)
     if facts.get("trip"):
         order_problem = _check_stop_order(text, facts)
         if order_problem:
@@ -480,6 +549,8 @@ class Answer:
     suggestions: list[dict] = field(default_factory=list)
     attempts: list[dict] = field(default_factory=list)   # every model explanation and why it was rejected
     parse_problems: list[str] = field(default_factory=list)  # why the model's parse was not used
+    model_request: dict | None = None  # the model's reading, normalised but before the trip cue rules
+    cue_changes: list[str] = field(default_factory=list)     # fields the trip cue rules changed
 
 
 ParseFn = Callable[[str], Any]                 # text -> RouteRequest-like (attrs or dict)
@@ -508,9 +579,21 @@ def answer(text: str, parse_fn: ParseFn | None = None, explain_fn: ExplainFn | N
            default_city: str = "") -> Answer:
     """Parse -> plan -> explain -> verify, with deterministic fallbacks at each model step."""
     req, problems, parsed_by = None, [], "none"
+    model_request, cue_changes = None, []
     if parse_fn is not None:
         try:
-            req, problems = check_request(apply_trip_cues(_as_request(parse_fn(text)), text), default_city)
+            raw = _as_request(parse_fn(text))
+            # Logged for evaluation: the model's own reading (normalised the same way, without the
+            # trip cue rules), so a miss can be traced to the model or to the rules.
+            try:
+                model_request = asdict(check_request(replace(raw, stops=list(raw.stops)), default_city)[0])
+            except Exception:
+                model_request = asdict(raw)
+            before = (raw.destination, list(raw.stops), raw.keep_order)
+            cued = apply_trip_cues(raw, text)
+            cue_changes = [k for k, b, a in zip(("destination", "stops", "keep_order"), before,
+                                                (cued.destination, list(cued.stops), cued.keep_order)) if b != a]
+            req, problems = check_request(cued, default_city)
             parsed_by = "model"
         except Exception as e:                      # model error, bad JSON, timeout ...
             problems = [f"model parse failed: {e}"]
@@ -523,7 +606,7 @@ def answer(text: str, parse_fn: ParseFn | None = None, explain_fn: ExplainFn | N
         elif req is None:
             req, problems = req2, problems2 + model_problems
     if problems:
-        return Answer(ok=False, request=asdict(req), parsed_by=parsed_by, problems=problems,
+        return Answer(ok=False, request=asdict(req), parsed_by=parsed_by, model_request=model_request, cue_changes=cue_changes, problems=problems,
                       suggestions=_name_suggestions(req))
 
     weight = "length" if req.optimise == "shortest" else "travel_time"
@@ -535,7 +618,7 @@ def answer(text: str, parse_fn: ParseFn | None = None, explain_fn: ExplainFn | N
         else:
             facts = P.plan(req.city, req.origin, req.destination, weight=weight, alternatives=req.alternatives)
     except P.PlannerError as e:
-        return Answer(ok=False, request=asdict(req), parsed_by=parsed_by, problems=[str(e)],
+        return Answer(ok=False, request=asdict(req), parsed_by=parsed_by, model_request=model_request, cue_changes=cue_changes, problems=[str(e)],
                       suggestions=e.suggestions)
     llm_facts = P.facts_for_llm(facts)
     check_facts = P.facts_for_check(facts)
@@ -565,6 +648,6 @@ def answer(text: str, parse_fn: ParseFn | None = None, explain_fn: ExplainFn | N
         failed = check
         check = verify_explanation(explanation, check_facts)
         check["model_problems"] = failed.get("problems", []) if failed else []
-    return Answer(ok=True, request=asdict(req), parsed_by=parsed_by, explanation=explanation,
+    return Answer(ok=True, request=asdict(req), parsed_by=parsed_by, model_request=model_request, cue_changes=cue_changes, explanation=explanation,
                   explained_by=explained_by, verification=check, facts=facts, attempts=attempts,
                   parse_problems=model_parse_problems)

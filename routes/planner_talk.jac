@@ -40,6 +40,9 @@ glob llm_max_tokens = int(os.environ.get("BYLLM_MAX_TOKENS", "4000"));
 glob llm_keep_alive = os.environ.get("LLM_KEEP_ALIVE", "2m");
 # THINK=off asks Ollama models not to "think" before answering (LM Studio: switch it off in the app).
 glob llm_think = os.environ.get("THINK", "").strip().lower();
+# PLAN_TEMPERATURE (2026-12-17): sent with every model call when set, recorded in each call log and
+# in the run label (_t0). Unset = the runtime's own default, as in all runs before this date.
+glob llm_temperature = os.environ.get("PLAN_TEMPERATURE", "").strip();
 glob _orig_completion = litellm.completion;
 glob _calls: list = [0];
 glob _call_log: list = [];   # per call: model, seconds, prompt/completion tokens
@@ -67,6 +70,9 @@ def _completion_with_extras(*args: any, **kwargs: any) -> any {
             kwargs["api_key"] = os.environ.get("BYLLM_API_KEY", "lm-studio");
         }
     }
+    if llm_temperature {
+        kwargs["temperature"] = float(llm_temperature);
+    }
     if llm_max_tokens > 0 {
         kwargs.setdefault("max_tokens", llm_max_tokens);
     }
@@ -85,6 +91,7 @@ def _completion_with_extras(*args: any, **kwargs: any) -> any {
     usage = getattr(resp, "usage", None);
     _call_log.append({
         "model": m,
+        "temperature": kwargs.get("temperature"),
         "seconds": round(time.monotonic() - t_call, 1),
         "prompt_tokens": getattr(usage, "prompt_tokens", None),
         "completion_tokens": getattr(usage, "completion_tokens", None),
@@ -183,6 +190,9 @@ def eval_label(mode: str) -> str {
         return "mock";
     }
     suffix = "_think-off" if llm_think == "off" else "";
+    if llm_temperature {
+        suffix = suffix + "_t" + llm_temperature.replace(".", "p");
+    }
     if parse_model_name == explain_model_name {
         return parse_model_name + suffix;
     }
@@ -249,13 +259,25 @@ with entry {
         if cases.name != "talk_cases.json" {
             label = f"{cases.stem}_{label}";
         }
+        # Phase 2.5: PLAN_EVAL_REPEATS=3 PLAN_EVAL_GOLD=1 -> the explanation step only, 3 times per request
+        repeats = int(os.environ.get("PLAN_EVAL_REPEATS", "1"));
+        gold = os.environ.get("PLAN_EVAL_GOLD", "") not in ("", "0");
+        if gold or repeats > 1 {
+            tag = "-gold" if gold else "";
+            label = label + "_explain" + tag + "-x" + str(repeats);
+        }
         print(f"Evaluating the talking planner: {label} ({cases})");
         if mode == "rules" {
-            path = run_eval(None, None, _call_log, label, cases_path=cases);
+            path = run_eval(None, None, _call_log, label, cases_path=cases, repeats=repeats, gold_parse=gold);
         } else {
-            path = run_eval(parse_request, explain_route, _call_log, label, cases_path=cases);
+            path = run_eval(parse_request, explain_route, _call_log, label, cases_path=cases,
+                            repeats=repeats, gold_parse=gold);
         }
-        finish_eval(path, cases);
+        if gold or repeats > 1 {
+            print(f"Done: {path}. Score with: .venv/bin/python -m routes.explain_eval {path}");
+        } else {
+            finish_eval(path, cases);
+        }
     } else {
         single_request();
     }

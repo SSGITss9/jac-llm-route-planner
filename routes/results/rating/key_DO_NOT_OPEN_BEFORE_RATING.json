@@ -1,0 +1,744 @@
+[
+ {
+  "item": "R01",
+  "case": "th01",
+  "src": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "talk_cases_trips_holdout_ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R02",
+  "case": "tr04",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '220 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '220 m'"
+  ]
+ },
+ {
+  "item": "R03",
+  "case": "mh06",
+  "src": "talk_eval_ollama_chat_gemma4_26b.jsonl",
+  "label": "ollama_chat/gemma4:26b",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '5.1'"
+  ],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R04",
+  "case": "tr01",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "stops named in a different order from the planned order: Washington Square Park -> Union Square -> Bryant Park -> Columbus Circle -> Empire State Building"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "stops named in a different order from the planned order: Washington Square Park -> Union Square -> Bryant Park -> Columbus Circle -> Empire State Building"
+  ]
+ },
+ {
+  "item": "R05",
+  "case": "mh01",
+  "src": "talk_eval_ollama_chat_gemma4_26b.jsonl",
+  "label": "ollama_chat/gemma4:26b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R06",
+  "case": "tr03",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "stops named in a different order from the planned order: Ciqikou (磁器口) -> Chaotianmen (朝天门) -> Hong Ya Dong (洪崖洞) -> Guanyinqiao (观音桥)"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "stops named in a different order from the planned order: Ciqikou (磁器口) -> Chaotianmen (朝天门) -> Hong Ya Dong (洪崖洞) -> Guanyinqiao (观音桥)"
+  ]
+ },
+ {
+  "item": "R07",
+  "case": "cq05",
+  "src": "talk_eval_ollama_chat_gemma4_26b.jsonl",
+  "label": "ollama_chat/gemma4:26b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R08",
+  "case": "mh06",
+  "src": "talk_eval_ollama_chat_gemma4_26b.jsonl",
+  "label": "ollama_chat/gemma4:26b",
+  "attempt": "model-retry",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R09",
+  "case": "cq06",
+  "src": "talk_eval_ollama_chat_gemma4_26b.jsonl",
+  "label": "ollama_chat/gemma4:26b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R10",
+  "case": "pn06",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R11",
+  "case": "th02",
+  "src": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b.jsonl",
+  "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+  "attempt": "model-retry",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '9.2 km'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '9.2 km'"
+  ]
+ },
+ {
+  "item": "R12",
+  "case": "mh07",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model-retry",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R13",
+  "case": "th07",
+  "src": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b.jsonl",
+  "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "stops named in a different order from the planned order: Chongqing North Station South Square (重庆北站南广场) -> Goose Range Park (E’ling Park) (鹅岭公园) -> Hong Ya Dong (洪崖洞) -> Chaotianmen (朝天门)"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "stops named in a different order from the planned order: Chongqing North Station South Square (重庆北站南广场) -> Goose Range Park (E’ling Park) (鹅岭公园) -> Hong Ya Dong (洪崖洞) -> Chaotianmen (朝天门)"
+  ]
+ },
+ {
+  "item": "R14",
+  "case": "tr04",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model-retry",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R15",
+  "case": "th07",
+  "src": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "talk_cases_trips_holdout_ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "road not on this route: 'Shangqingssi Road'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "road not on this route: 'Shangqingssi Road'"
+  ]
+ },
+ {
+  "item": "R16",
+  "case": "mh05",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R17",
+  "case": "sl02",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R18",
+  "case": "mh02",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R19",
+  "case": "mh03",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R20",
+  "case": "tr03",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '2'"
+  ],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R21",
+  "case": "mh04",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R22",
+  "case": "th02",
+  "src": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "talk_cases_trips_holdout_ollama_chat/gemma4:26b_think-off",
+  "attempt": "model-retry",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '9.2 km'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '9.2 km'"
+  ]
+ },
+ {
+  "item": "R23",
+  "case": "mh07",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R24",
+  "case": "cq08",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R25",
+  "case": "mh04",
+  "src": "talk_eval_ollama_chat_gemma4_26b.jsonl",
+  "label": "ollama_chat/gemma4:26b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R26",
+  "case": "sl06",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R27",
+  "case": "tr04",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model-retry",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R28",
+  "case": "th01",
+  "src": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b.jsonl",
+  "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "stops named in a different order from the planned order: Grand Central Terminal -> Flatiron Building -> Madison Square Garden -> Columbus Circle"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "stops named in a different order from the planned order: Grand Central Terminal -> Flatiron Building -> Madison Square Garden -> Columbus Circle"
+  ]
+ },
+ {
+  "item": "R29",
+  "case": "tr04",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R30",
+  "case": "tr03",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model-retry",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '2'"
+  ],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R31",
+  "case": "tr01",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R32",
+  "case": "tr05",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '8.1 minutes'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '8.1 minutes'"
+  ]
+ },
+ {
+  "item": "R33",
+  "case": "tr01",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model-retry",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R34",
+  "case": "cq03",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '2'"
+  ],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R35",
+  "case": "th09",
+  "src": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b.jsonl",
+  "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R36",
+  "case": "pn01",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R37",
+  "case": "mh06",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R38",
+  "case": "sl01",
+  "src": "talk_eval_ollama_chat_gemma4_26b.jsonl",
+  "label": "ollama_chat/gemma4:26b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R39",
+  "case": "th04",
+  "src": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b.jsonl",
+  "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R40",
+  "case": "th02",
+  "src": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b.jsonl",
+  "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '9.2 km'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '9.2 km'"
+  ]
+ },
+ {
+  "item": "R41",
+  "case": "cq02",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "road not on this route: 'Honghi Road'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "road not on this route: 'Honghi Road'"
+  ]
+ },
+ {
+  "item": "R42",
+  "case": "mh06",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R43",
+  "case": "th05",
+  "src": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b.jsonl",
+  "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R44",
+  "case": "th10",
+  "src": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "talk_cases_trips_holdout_ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '228 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '228 m'"
+  ]
+ },
+ {
+  "item": "R45",
+  "case": "tr05",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R46",
+  "case": "pn06",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R47",
+  "case": "cq03",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model-retry",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '2'"
+  ],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R48",
+  "case": "th08",
+  "src": "talk_eval_talk_cases_trips_holdout_openai_google_gemma-4-12b.jsonl",
+  "label": "talk_cases_trips_holdout_openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R49",
+  "case": "pn01",
+  "src": "talk_eval_gemma12b-v2.jsonl",
+  "label": "gemma12b-v2",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R50",
+  "case": "tr04",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '220 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '220 m'"
+  ]
+ },
+ {
+  "item": "R51",
+  "case": "sl01",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R52",
+  "case": "pn02",
+  "src": "talk_eval_ollama_chat_gemma4_26b.jsonl",
+  "label": "ollama_chat/gemma4:26b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R53",
+  "case": "mh07",
+  "src": "talk_eval_gemma26b-nothink-v2.jsonl",
+  "label": "gemma26b-nothink-v2",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '900 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '900 m'"
+  ]
+ },
+ {
+  "item": "R54",
+  "case": "pn02",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R55",
+  "case": "th02",
+  "src": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "talk_cases_trips_holdout_ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '9.2 km'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '9.2 km'"
+  ]
+ },
+ {
+  "item": "R56",
+  "case": "sl02",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R57",
+  "case": "tr02",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "road not on this route: 'Avenue_Park Avenue'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "road not on this route: 'Avenue_Park Avenue'"
+  ]
+ },
+ {
+  "item": "R58",
+  "case": "cq02",
+  "src": "talk_eval_openai_google_gemma-4-12b.jsonl",
+  "label": "openai/google/gemma-4-12b",
+  "attempt": "model-retry",
+  "checker": "reject",
+  "problems": [
+   "road not on this route: 'Honghi Road'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "road not on this route: 'Honghi Road'"
+  ]
+ },
+ {
+  "item": "R59",
+  "case": "th07",
+  "src": "talk_eval_talk_cases_trips_holdout_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "talk_cases_trips_holdout_ollama_chat/gemma4:26b_think-off",
+  "attempt": "model-retry",
+  "checker": "accept",
+  "problems": [],
+  "checker_now": "accept",
+  "problems_now": []
+ },
+ {
+  "item": "R60",
+  "case": "mh07",
+  "src": "talk_eval_ollama_chat_gemma4_26b_think-off.jsonl",
+  "label": "ollama_chat/gemma4:26b_think-off",
+  "attempt": "model",
+  "checker": "reject",
+  "problems": [
+   "number not in the facts: '900 m'"
+  ],
+  "checker_now": "reject",
+  "problems_now": [
+   "number not in the facts: '900 m'"
+  ]
+ }
+]
