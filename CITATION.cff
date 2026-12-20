@@ -14,7 +14,10 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24971313
     description: "Version 0.1.0"
-date-released: 2026-12-08
+  - type: doi
+    value: 10.5281/zenodo.25438367
+    description: "Version 0.2.0"
+date-released: 2026-12-20
 license: MIT
 repository-code: "https://github.com/SSGITss9/jac-llm-route-planner"
 abstract: >-
