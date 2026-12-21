@@ -1,0 +1,93 @@
+{
+ "ollama_chat/deepseek-r1:8b [prompt v3]": {
+  "calls": 72,
+  "outcomes": {
+   "ok": 70,
+   "timeout": 2,
+   "format_fail": 0
+  },
+  "format_pass_pct": 100.0,
+  "clear_accuracy_pct": 98.0,
+  "clear_accuracy_ci95": "97-99%",
+  "clear_picks": 805,
+  "per_field_accuracy_pct": {
+   "sssp_pick": 99.5,
+   "st_pick": 96.1,
+   "kpaths_pick": 100.0,
+   "memory_pick": 96.1
+  },
+  "accuracy_by_kind_pct": {
+   "counterfactual": 97.4,
+   "real": 99.2,
+   "shuffled": 97.8
+  },
+  "counterfactual_follows_data_pct": 100.0,
+  "counterfactual_textbook_pct": 0.0,
+  "counterfactual_targets": 36,
+  "shuffled_accuracy_pct": 97.8,
+  "unshuffled_same_data_accuracy_pct": 99.2,
+  "consistency_pct": 94.4,
+  "close_calls": 35,
+  "close_call_agreement_pct": 94.3,
+  "rationale_fully_verified_pct": 94.3,
+  "invented_names": [
+   "Kpaths_candidates",
+   "all_candidates",
+   "kpaths_candidates",
+   "sssp_candidates",
+   "st_candidates"
+  ],
+  "latency_median_s": 26.7,
+  "latency_p90_s": 58.18,
+  "latency_cold_median_s": 45.6,
+  "latency_warm_median_s": 26.7,
+  "failure_types": {
+   "format failure": 0,
+   "plain number error": 12,
+   "textbook over data": 4
+  }
+ },
+ "openai/google/gemma-4-12b [prompt v3]": {
+  "calls": 72,
+  "outcomes": {
+   "ok": 72,
+   "format_fail": 0
+  },
+  "format_pass_pct": 100.0,
+  "clear_accuracy_pct": 97.8,
+  "clear_accuracy_ci95": "97-99%",
+  "clear_picks": 828,
+  "per_field_accuracy_pct": {
+   "sssp_pick": 100.0,
+   "st_pick": 98.4,
+   "kpaths_pick": 100.0,
+   "memory_pick": 93.0
+  },
+  "accuracy_by_kind_pct": {
+   "counterfactual": 97.8,
+   "real": 98.9,
+   "shuffled": 95.7
+  },
+  "counterfactual_follows_data_pct": 100.0,
+  "counterfactual_textbook_pct": 0.0,
+  "counterfactual_targets": 36,
+  "shuffled_accuracy_pct": 95.7,
+  "unshuffled_same_data_accuracy_pct": 97.8,
+  "consistency_pct": 100.0,
+  "close_calls": 36,
+  "close_call_agreement_pct": 100.0,
+  "rationale_fully_verified_pct": 98.6,
+  "invented_names": [
+   "memory_plans_candidates"
+  ],
+  "latency_median_s": 10.4,
+  "latency_p90_s": 12.32,
+  "latency_cold_median_s": 18.2,
+  "latency_warm_median_s": 10.4,
+  "failure_types": {
+   "format failure": 0,
+   "plain number error": 15,
+   "textbook over data": 3
+  }
+ }
+}

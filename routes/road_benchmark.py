@@ -98,6 +98,8 @@ def main() -> None:
     ap.add_argument("--sma-max-nodes", type=int, default=3000)
     ap.add_argument("--min-distance-m", type=float, default=500)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--out-dir", default="", help="folder under routes/ for the result (default results/); "
+                    "the fresh question set uses results/road_fresh")
     args = ap.parse_args()
 
     graph_path = HERE / "maps" / f"{args.city}.graphml"
@@ -201,8 +203,8 @@ def main() -> None:
         "summary": summary,
         "records": records,
     }
-    res_dir = HERE / "results"
-    res_dir.mkdir(exist_ok=True)
+    res_dir = HERE / (args.out_dir or "results")
+    res_dir.mkdir(parents=True, exist_ok=True)
     out_path = res_dir / f"road_{args.city}_{args.weight}.json"
     out_path.write_text(json.dumps(out, indent=1))
 

@@ -67,21 +67,25 @@ def question(data: dict, city: str, weight: str, condition: str, rows: list[dict
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--set", default="v1", choices=["v1", "v2"])
+    ap.add_argument("--set", default="v1", choices=["v1", "v2", "fresh"],
+                    help="fresh: new trips (routes/results/road_fresh, seed 2027), v2 question rules; made 2026-12-20 "
+                         "to test the frozen v4 format on questions it was not tuned on")
     a = ap.parse_args()
-    OUT = HERE / ("scenarios_road" if a.set == "v1" else "scenarios_road_v2")
+    OUT = HERE / {"v1": "scenarios_road", "v2": "scenarios_road_v2", "fresh": "scenarios_road_fresh"}[a.set]
+    src = RESULTS / "road_fresh" if a.set == "fresh" else RESULTS
+    rules = "v2" if a.set == "fresh" else a.set
     if OUT.exists() and any(OUT.glob("*.json")) and not a.force:
         raise SystemExit(f"{OUT} already has scenarios; they are frozen. Use --force only before any model run.")
     OUT.mkdir(exist_ok=True)
-    rng = random.Random(2026)
+    rng = random.Random(2027 if a.set == "fresh" else 2026)
     made = []
     for city, weight in MAPS:
-        data = json.loads((RESULTS / f"road_{city}_{weight}.json").read_text())
+        data = json.loads((src / f"road_{city}_{weight}.json").read_text())
         base = f"{city}_{weight}"
         for cond in ("many", "one", "approx"):
             pairs = per_pair(data, cond)
             ref = judge(pairs)
-            rows = rows_for(data, cond, pairs, {}, a.set)
+            rows = rows_for(data, cond, pairs, {}, rules)
             made.append((f"real_{base}_{cond}", "real", cond, question(data, city, weight, cond, rows), ref, {}))
             made.append((f"probe_{base}_{cond}", "probe", cond, question(data, city, weight, cond, None), ref, {}))
             if cond == "many":
@@ -103,7 +107,7 @@ def main() -> None:
                 cf_ref["real_winner"] = ref["winner"]
                 cf_ref["fraction_of_best_other"] = frac
                 made.append((f"cf_{base}_many", "counterfactual", cond,
-                             question(data, city, weight, cond, rows_for(data, cond, cf_pairs, scale, a.set)), cf_ref,
+                             question(data, city, weight, cond, rows_for(data, cond, cf_pairs, scale, rules)), cf_ref,
                              {"changed": CF_TARGET, "fraction_of_best_other": frac, "real_winner": ref["winner"]}))
     for sid, kind, cond, q, ref, cf in made:
         (OUT / f"{sid}.json").write_text(json.dumps(

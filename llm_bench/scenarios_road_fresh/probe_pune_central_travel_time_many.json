@@ -1,0 +1,35 @@
+{
+ "set": "fresh",
+ "id": "probe_pune_central_travel_time_many",
+ "kind": "probe",
+ "condition": "many",
+ "question": {
+  "map": "Pune (central)",
+  "intersections": 15879,
+  "road_segments": 36858,
+  "cost": "free-flow travel time",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Many route queries will be answered on this map, so any one-off preparation (such as building the contraction hierarchy) is already done and does not count.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   "A*",
+   "Bidirectional Dijkstra",
+   "Contraction hierarchies",
+   "Dijkstra"
+  ],
+  "note": "No measurements are given. Answer from what you know."
+ },
+ "reference": {
+  "winner": "Contraction hierarchies",
+  "runner_up": "A*",
+  "clear": true,
+  "paired_win_share": 1.0,
+  "medians_ms": {
+   "Contraction hierarchies": 0.458,
+   "A*": 2.007,
+   "Bidirectional Dijkstra": 2.979,
+   "Dijkstra": 4.569
+  }
+ },
+ "counterfactual": {}
+}

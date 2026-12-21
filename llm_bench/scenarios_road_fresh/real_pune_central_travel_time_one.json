@@ -1,0 +1,64 @@
+{
+ "set": "fresh",
+ "id": "real_pune_central_travel_time_one",
+ "kind": "real",
+ "condition": "one",
+ "question": {
+  "map": "Pune (central)",
+  "intersections": 15879,
+  "road_segments": 36858,
+  "cost": "free-flow travel time",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Only one route query will be answered, and nothing is prepared in advance, so any one-off preparation (such as building the contraction hierarchy) counts in full.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   {
+    "algorithm": "Dijkstra",
+    "median_ms_per_query": 4.569,
+    "p90_ms_per_query": 6.384,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 8678.0
+   },
+   {
+    "algorithm": "Bidirectional Dijkstra",
+    "median_ms_per_query": 2.979,
+    "p90_ms_per_query": 4.508,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 4283.5
+   },
+   {
+    "algorithm": "A*",
+    "median_ms_per_query": 2.007,
+    "p90_ms_per_query": 3.702,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 3152.0
+   },
+   {
+    "algorithm": "Contraction hierarchies",
+    "median_ms_per_query": 425.458,
+    "p90_ms_per_query": 425.61,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 159.0,
+    "one_off_build_s": 0.425,
+    "build_included_in_query_time": true
+   }
+  ]
+ },
+ "reference": {
+  "winner": "A*",
+  "runner_up": "Bidirectional Dijkstra",
+  "clear": true,
+  "paired_win_share": 0.667,
+  "medians_ms": {
+   "A*": 2.007,
+   "Bidirectional Dijkstra": 2.979,
+   "Dijkstra": 4.569,
+   "Contraction hierarchies": 425.458
+  }
+ },
+ "counterfactual": {}
+}

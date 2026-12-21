@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Sonwalkar
     given-names: Subodh
-version: 0.2.0
+version: 0.3.0
 doi: 10.5281/zenodo.24971312
 identifiers:
   - type: doi

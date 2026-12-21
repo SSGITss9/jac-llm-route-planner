@@ -90,7 +90,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=str(HERE / "scenarios"))
     ap.add_argument("--force", action="store_true", help="overwrite existing scenario files")
+    ap.add_argument("--seeds", default="", help="comma-separated seeds instead of 42,7,2026,11 "
+                    "(fresh set, 2026-12-20: --seeds 101,202,303,404 --out llm_bench/scenarios_fresh)")
     args = ap.parse_args()
+    global SEEDS
+    if args.seeds:
+        SEEDS = [int(x) for x in args.seeds.split(",")]
     out = Path(args.out)
     if out.exists() and any(out.glob("*.json")) and not args.force:
         print(f"Scenarios already exist in {out} (frozen). Use --force to regenerate.")

@@ -251,12 +251,9 @@ def check_request(req: RouteRequest, default_city: str = "") -> tuple[RouteReque
 # ---------------------------------------------------------------------------
 # 2. checking an explanation against the facts
 # ---------------------------------------------------------------------------
-_NUM_UNIT = re.compile(
-    r"(?<![\w.])(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s*-\s*|\s*)"   # "5.1 min" or "5.1-minute"
-    r"(?P<unit>km/h|kph|kmh|kilomet(?:er|re)s?|km|met(?:er|re)s?|m(?![a-z])|minutes?|mins?|min|"
-    r"seconds?|secs?|s(?![a-z])|ms|milliseconds?|hours?|hrs?|h(?![a-z])|%|percent)?",
-    re.I,
-)
+from claimcheck.quantities import NUM_UNIT as _NUM_UNIT, matches as _cc_matches, matches_exactly as _cc_exact, round_half as _cc_round  # noqa: E402
+from claimcheck.names import misspelt_words as _cc_misspelt  # noqa: E402
+
 _ROADISH = re.compile(
     r"\b((?:[A-Z][\w'’-]*\s+){1,4}(?:Road|Rd|Street|St|Avenue|Ave|Boulevard|Blvd|Lane|Drive|Way|Path|Marg|"
     r"Freeway|Highway|Expressway|Bridge|Tunnel|Lu|Jie|Dadao|Parkway|Place|Square))\b"
@@ -344,14 +341,11 @@ def _allowed_values(facts: dict) -> dict[str, list[float]]:
 
 
 def _round(x: float, decimals: int, mode: str) -> float:
-    from decimal import Decimal, ROUND_HALF_UP, ROUND_HALF_DOWN
-    r = ROUND_HALF_UP if mode == "up" else ROUND_HALF_DOWN
-    return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-decimals), rounding=r))
+    return _cc_round(x, decimals, "up" if mode == "up" else "down")
 
 
 def _half_up(x: float, decimals: int) -> float:
-    from decimal import Decimal, ROUND_HALF_UP
-    return float(Decimal(repr(x)).quantize(Decimal(1).scaleb(-decimals), rounding=ROUND_HALF_UP))
+    return _cc_round(x, decimals, "up")
 
 
 # how the planner's facts are displayed: a number rounded from that display is also accepted
@@ -361,34 +355,19 @@ _DISPLAY_DECIMALS = {1000.0: 2, 60.0: 1}
 def _exact(value: float, candidates: list[float], unit_scale: float, decimals: int) -> bool:
     """Strict (VERITYGATE-style) match: the stated number must equal a candidate exactly as the
     planner displays it (km to 2 decimals, minutes to 1, metres and seconds whole), with no further rounding."""
-    d = _DISPLAY_DECIMALS.get(unit_scale, 0)
-    return decimals == d and any(abs(_half_up(c / unit_scale, d) - value) < 1e-9 for c in candidates)
+    return _cc_exact(value, decimals, candidates, unit_scale, _DISPLAY_DECIMALS.get(unit_scale, 0))
 
 
 def _close(value: float, candidates: list[float], unit_scale: float, decimals: int) -> bool:
-    """True if `value` (in a display unit) matches a candidate (base unit) up to display rounding.
-
-    A stated number may be rounded to the decimals it shows, and "about"-style rounding to
-    the nearest whole display unit is also accepted (e.g. 21.7 min stated as 22 min)."""
-    tol = 0.5 * 10 ** (-decimals) + 1e-9
-    for c in candidates:
-        shown = c / unit_scale
-        if abs(shown - value) <= tol or (decimals == 0 and abs(round(shown) - value) < 1e-9):
-            return True
-        d = _DISPLAY_DECIMALS.get(unit_scale)
-        if d is not None and 0 <= decimals < d:
-            disp = _half_up(shown, d)
-            # a displayed value exactly half-way (6.25) may be rounded either way (6.3 or 6.2)
-            if any(abs(_round(disp, decimals, mode) - value) < 1e-9 for mode in ("up", "down")):
-                return True
-    return False
+    """True if `value` (in a display unit) matches a candidate (base unit) up to display rounding
+    (claimcheck.quantities.matches, with the planner's display decimals)."""
+    return _cc_matches(value, decimals, candidates, unit_scale, _DISPLAY_DECIMALS.get(unit_scale))
 
 
 def _misspelt_places(text: str, facts: dict) -> list[str]:
     """Capitalised words that nearly, but not exactly, spell a word of a place or road of this
     route or trip ("Chaotanmen" for Chaotianmen). Word by word, so a shortened name
     ("Shreemant Dagdusheth Halwai Ganpati") or a name followed by other words is not flagged."""
-    import difflib
     labels = [facts.get("origin", {}).get("label", ""), facts.get("destination", {}).get("label", "")]
     labels += list(facts.get("stops_in_order", [])) + list(facts.get("stops_given", []))
     roads = [s.get("road", "") for s in facts.get("steps", [])]
@@ -396,17 +375,9 @@ def _misspelt_places(text: str, facts: dict) -> list[str]:
         roads += [s.get("road", "") for s in leg.get("steps", [])]
         roads += [r.get("road", "") for r in leg.get("main_roads", [])]
     roads += [r.get("road", "") for r in facts.get("main_roads", [])]
-    vocab = {w.lower() for n in labels + roads for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", n or "")}
-    place_words = {w.lower() for n in labels for w in re.findall(r"[A-Za-z][A-Za-z'’-]*", (n or "").split(" (")[0])}
-    problems = set()
-    for w in re.findall(r"\b[A-Z][A-Za-z'’-]*", text):
-        wl = re.sub(r"(?:'s|’s)$", "", w.lower()).strip("'’-")
-        if len(wl) < 6 or wl in vocab or wl.rstrip("s") in vocab:
-            continue
-        close = difflib.get_close_matches(wl, place_words, n=1, cutoff=0.85)
-        if close:
-            problems.add(f"name misspelt: '{w}' (the planner has '{close[0].capitalize()}')")
-    return sorted(problems)
+    names = [(n or "").split(" (")[0] for n in labels]
+    return sorted(f"name misspelt: '{w}' (the planner has '{near.capitalize()}')"
+                  for w, near in _cc_misspelt(text, names, vocabulary=labels + roads))
 
 
 def verify_explanation(text: str, facts: dict, strict: bool = False) -> dict[str, Any]:

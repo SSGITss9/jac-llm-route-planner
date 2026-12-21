@@ -1,0 +1,64 @@
+{
+ "set": "fresh",
+ "id": "real_sugar_land_length_one",
+ "kind": "real",
+ "condition": "one",
+ "question": {
+  "map": "Sugar Land, Texas",
+  "intersections": 5844,
+  "road_segments": 13731,
+  "cost": "distance (m)",
+  "task": "Find one shortest route between two points (point-to-point).",
+  "condition": "Only one route query will be answered, and nothing is prepared in advance, so any one-off preparation (such as building the contraction hierarchy) counts in full.",
+  "measured_on": "30 random trips on this map, median of 5 repeats each",
+  "candidates": [
+   {
+    "algorithm": "Dijkstra",
+    "median_ms_per_query": 1.089,
+    "p90_ms_per_query": 2.19,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 2410.0
+   },
+   {
+    "algorithm": "Bidirectional Dijkstra",
+    "median_ms_per_query": 1.066,
+    "p90_ms_per_query": 1.899,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 1673.5
+   },
+   {
+    "algorithm": "A*",
+    "median_ms_per_query": 0.413,
+    "p90_ms_per_query": 0.896,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 724.5
+   },
+   {
+    "algorithm": "Contraction hierarchies",
+    "median_ms_per_query": 101.18,
+    "p90_ms_per_query": 101.261,
+    "routes_optimal_pct": 100.0,
+    "mean_gap_to_best_pct": 0.0,
+    "median_nodes_settled": 81.0,
+    "one_off_build_s": 0.101,
+    "build_included_in_query_time": true
+   }
+  ]
+ },
+ "reference": {
+  "winner": "A*",
+  "runner_up": "Bidirectional Dijkstra",
+  "clear": true,
+  "paired_win_share": 1.0,
+  "medians_ms": {
+   "A*": 0.413,
+   "Bidirectional Dijkstra": 1.066,
+   "Dijkstra": 1.089,
+   "Contraction hierarchies": 101.18
+  }
+ },
+ "counterfactual": {}
+}

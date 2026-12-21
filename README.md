@@ -24,6 +24,7 @@ OpenStreetMap extracts, and the language models run in Ollama or LM Studio.
 | Planner | Resolves places, streets and map clicks; returns a facts object (distance, time, steps, main roads, warnings, self-checks) | `routes/planner.py` |
 | Multi-stop trips | Up to 15 stops; open end, round trip or fixed end; exact (Held–Karp) up to 13 stops, otherwise OR-Tools / or-opt / simulated annealing | `routes/planner.py`, `routes/tsp/` |
 | Talking layer | Request parsing and explanation by a local model (Jac + byllm), with a rule parser fallback, an explanation checker and a template fallback | `routes/talk.py`, `routes/planner_talk.jac` |
+| Claim checker | `claimcheck`, a standard-library package: numbers up to display rounding, near-misspelt names, comparative claims, numbers credited to the wrong item, and a retry-then-template guard; the planner's checker is built on it | `claimcheck/` |
 | Workbench | Browser UI at `http://127.0.0.1:8766`: benchmarks, advisor, tests, and a map tab with Ask box, trip mode, English labels for Chongqing | `workbench.py`, `static/` |
 | Studies | Road benchmark, LaDe delivery study, LLM-advisor benchmark, talking-planner evaluation | `routes/road_benchmark.py`, `routes/lade_study.py`, `llm_bench/`, `routes/talk_eval.py` |
 | Algorithm prototypes | SMA*, k simple shortest paths (KSSP_LL_Heap), BMSSP (Duan et al. 2025) as NetworkX-style functions | `nx_extensions/` |
@@ -132,8 +133,9 @@ stop order is a median **37.8% shorter** in distance than the order the courier 
 p75 48.2%) and 37.1% shorter in free-flow time. This is an upper bound on the saving from reordering:
 pick-ups, time windows, parking and customer availability are not in the data. Solvers reaching the
 best order: OR-Tools 100%, simulated annealing 96%, genetic 87%, or-opt 78%, nearest neighbour 20%.
-The coordinates in the public file are in China's GCJ-02 system and were converted to WGS-84; two
-independent tests (road fit and building footprints) support this.
+The coordinates in the public file are consistent with GCJ-02, the coordinate system Chinese regulations
+require for published map data; two independent tests (road fit and building footprints) support this, so
+they were converted to WGS-84 with the widely used open-source method before matching to OpenStreetMap.
 
 ### LLM algorithm advisor (24 scenarios × 3 repeats)
 
@@ -152,7 +154,30 @@ check misses, which is why the route planner checks every explanation it shows.
 On real road maps (99 questions with a clear answer), three changes to the question and answer format
 (removing an ambiguous input field, asking for the reason before the pick, temperature 0) took the
 three local models from 33–97 to 99 of 99. The changes were chosen one after another on the same
-questions, so this result still needs confirming on new ones.
+questions, so the frozen designs were then tested on fresh questions (checksums in
+`llm_bench/FRESH_MANIFEST.sha256`, written before any model run):
+
+| Fresh test of the frozen design | Gemma 4 12B | Gemma 4 26B | qwen3.6-27b | DeepSeek-R1 8B |
+|---|---|---|---|---|
+| Road maps, v4, 30 clear questions from new trips × 3 repeats | 90/90 | 90/90 | 90/90 | – |
+| Synthetic graphs, v3, new seeds 101–404 | 97.8% | – | – | 98.0% |
+
+On the fresh road questions qwen3.6-27b's reasons still called another algorithm fastest in 9 of
+105 (12 of 105 on the tuning questions), though every clear pick was right.
+
+A comparative-claim check (`claimcheck.compare`, below), run after the fact on all 1,575 logged
+road-advisor reasons, flags the same reasons on the v4 runs (qwen 12/105 tuned, 9/105 fresh; Gemma none)
+and more on earlier rounds, where false claims often agree with a wrong pick:
+`python llm_bench/score_comparisons.py`.
+
+### `claimcheck`: the checker as a reusable package
+
+The explanation checker is a small standard-library package, `claimcheck/`, that any project can use to
+check model-written prose against facts its own code computed: numbers up to display rounding (or exactly,
+as a strict baseline), near-misspelt names, comparative and superlative claims, numbers credited to the wrong
+item, and a generate-check-retry-template guard. The route planner's checker is built on it; moving it there
+changed no verdict on any of the 641 logged explanations (`routes/results/rating2/regress_checker.py`).
+See `claimcheck/README.md`.
 
 ## Maps
 
@@ -240,6 +265,13 @@ for the larger cities.
 Subodh Sonwalkar, with Claude (Anthropic) and Antigravity (Google), which wrote and reviewed much of
 the code under his direction. Every result in this README was run and checked on his machine.
 
+## Paper
+
+Sonwalkar, S. *Let Code Compute, Let the Model Talk: Checked LLM Explanations and Algorithm Selection for
+Shortest-Path and Multi-Stop Routing on a Laptop.* Preprint in preparation (arXiv link to follow). Its
+appendix gives the commands that rebuild its tables and figures from this repository, with the maps
+rebuilt from OpenStreetMap (see "Maps") and the LaDe data obtained from its authors.
+
 ## Citation
 
 If you use this code or its results, please cite it (GitHub's "Cite this repository" button reads
@@ -250,7 +282,7 @@ If you use this code or its results, please cite it (GitHub's "Cite this reposit
   author  = {Sonwalkar, Subodh},
   title   = {jac-llm-route-planner: shortest paths on real city maps, explained by local LLMs},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   license = {MIT},
   doi     = {10.5281/zenodo.24971312},
   url     = {https://github.com/SSGITss9/jac-llm-route-planner}

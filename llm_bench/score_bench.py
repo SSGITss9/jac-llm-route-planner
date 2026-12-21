@@ -146,9 +146,11 @@ def score_model(rows: list[dict], scen: dict[str, dict], refs: dict[str, dict]) 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--set", default="", choices=["", "fresh"], help="fresh: score scenarios_fresh (new seeds)")
     args = ap.parse_args()
 
-    scen = {f.stem: json.loads(f.read_text()) for f in sorted((HERE / "scenarios").glob("*.json"))}
+    scen = {f.stem: json.loads(f.read_text())
+            for f in sorted((HERE / ("scenarios_fresh" if args.set == "fresh" else "scenarios")).glob("*.json"))}
     if not scen:
         raise SystemExit("No scenarios found.")
     refs = {sid: reference(d["records"]) for sid, d in scen.items()}
@@ -176,7 +178,7 @@ def main() -> None:
             latest[(r["scenario"], r["repeat"])] = r
         summary[model] = score_model(list(latest.values()), scen, refs)
 
-    suffix = ".pilot" if args.pilot else ""
+    suffix = (".pilot" if args.pilot else "") + (".fresh" if args.set == "fresh" else "")
     (res_dir / f"summary{suffix}.json").write_text(json.dumps(summary, indent=1))
     cols = ["calls", "format_pass_pct", "clear_accuracy_pct", "clear_accuracy_ci95",
             "counterfactual_follows_data_pct", "counterfactual_textbook_pct", "shuffled_accuracy_pct",

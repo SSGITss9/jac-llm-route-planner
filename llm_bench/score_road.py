@@ -20,10 +20,11 @@ from bench_common import wilson  # noqa: E402
 from road_common import canonical, check_reason, reason_contradicts_pick  # noqa: E402
 
 SET = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv else "v1"
-if SET not in ("v1", "v2", "v2rf", "v2rft0"):
+if SET not in ("v1", "v2", "v2rf", "v2rft0", "freshrft0"):
     raise SystemExit("--set must be v1, v2, v2rf (reason first) or v2rft0 (reason first, temperature 0)")
 SCEN = {p.stem: json.loads(p.read_text())
-        for p in sorted((HERE / ("scenarios_road" if SET == "v1" else "scenarios_road_v2")).glob("*.json"))}
+        for p in sorted((HERE / ("scenarios_road" if SET == "v1" else "scenarios_road_fresh" if SET.startswith("fresh")
+                             else "scenarios_road_v2")).glob("*.json"))}
 
 
 def share(k: int, n: int) -> dict:
@@ -108,13 +109,13 @@ def mcnemar(a: dict, b: dict) -> dict:
 
 def main() -> None:
     pat = {"v1": "road_*.jsonl", "v2": "road_v2_*.jsonl", "v2rf": "road_v2_rf_*.jsonl",
-           "v2rft0": "road_v2_rf_t0_*.jsonl"}[SET]
+           "v2rft0": "road_v2_rf_t0_*.jsonl", "freshrft0": "road_fresh_rf_t0_*.jsonl"}[SET]
     files = sorted((HERE / "results").glob(pat))
     files = [f for f in files if ".pilot" not in f.name
-             and (SET != "v1" or not f.name.startswith("road_v2_"))
+             and (SET != "v1" or not f.name.startswith(("road_v2_", "road_fresh_")))
              and (SET != "v2" or not f.name.startswith("road_v2_rf_"))
              and (SET != "v2rf" or not f.name.startswith("road_v2_rf_t"))]
-    prefix = {"v1": "road", "v2": "road_v2", "v2rf": "road_v2_rf", "v2rft0": "road_v2_rf_t0"}[SET]
+    prefix = {"v1": "road", "v2": "road_v2", "v2rf": "road_v2_rf", "v2rft0": "road_v2_rf_t0", "freshrft0": "road_fresh_rf_t0"}[SET]
     if not files:
         raise SystemExit("No road results yet.")
     out, graded = [], {}

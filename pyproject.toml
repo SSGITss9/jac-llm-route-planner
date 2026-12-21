@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jac-llm-route-planner"
-version = "0.2.0"
+version = "0.3.0"
 description = "Shortest paths and multi-stop trips on OpenStreetMap road networks, explained by local LLMs and checked against the planner's own figures"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -30,7 +30,7 @@ lade = ["pyarrow>=18"]                                           # LaDe parquet 
 dev = ["pytest>=8"]
 
 [tool.setuptools]
-packages = ["routes", "routes.tsp", "nx_extensions", "llm_bench"]
+packages = ["claimcheck", "routes", "routes.tsp", "nx_extensions", "llm_bench"]
 py-modules = ["workbench", "benchmark"]
 
 [tool.pytest.ini_options]

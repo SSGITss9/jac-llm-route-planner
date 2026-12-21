@@ -96,14 +96,16 @@ def main() -> None:
     ap.add_argument("--max-calls", type=int, default=0, help="stop after this many calls (0 = no limit)")
     ap.add_argument("--suite", default="graphs", choices=["graphs", "road"],
                     help="graphs = the v1-v3 synthetic set; road = Phase 2.2 road-map questions (probes run once)")
-    ap.add_argument("--road-set", default="v1", choices=["v1", "v2"], help="road question set (v2: CH build fields only on one-query questions)")
+    ap.add_argument("--road-set", default="v1", choices=["v1", "v2", "fresh"], help="road question set (v2: CH build fields only on one-query questions; fresh: new trips, v2 rules)")
+    ap.add_argument("--graph-set", default="", choices=["", "fresh"], help="graphs suite: fresh = scenarios_fresh (new seeds)")
     ap.add_argument("--road-format", default="pick_first", choices=["pick_first", "reason_first"],
                     help="road answer format; reason_first writes the reason before the pick (v3 runs)")
     ap.add_argument("--temperature", default="", help="road suite only: temperature sent with every call (v4 runs, e.g. 0)")
     args = ap.parse_args()
 
     road = args.suite == "road"
-    scen_dir = HERE / (("scenarios_road" if args.road_set == "v1" else "scenarios_road_v2") if road else "scenarios")
+    scen_dir = HERE / ({"v1": "scenarios_road", "v2": "scenarios_road_v2", "fresh": "scenarios_road_fresh"}[args.road_set]
+                       if road else ("scenarios_fresh" if args.graph_set == "fresh" else "scenarios"))
     files = sorted(scen_dir.glob("*.json"))
     if not files:
         raise SystemExit("No scenarios. Run: .venv/bin/python llm_bench/make_scenarios.py")
@@ -139,9 +141,9 @@ def main() -> None:
     tag = "" if args.prompt == "v1" else f".{args.prompt}"
     if road:
         think = "_think-off" if os.environ.get("THINK", "").strip().lower() == "off" else ""
-        out_path = results_dir / f"road_{'' if args.road_set == 'v1' else 'v2_'}{'rf_' if args.road_format == 'reason_first' else ''}{('t' + args.temperature.replace('.', 'p') + '_') if args.temperature != '' else ''}{safe_name(model)}{think}{'.pilot' if args.pilot else ''}.jsonl"
+        out_path = results_dir / f"road_{ {'v1': '', 'v2': 'v2_', 'fresh': 'fresh_'}[args.road_set] }{'rf_' if args.road_format == 'reason_first' else ''}{('t' + args.temperature.replace('.', 'p') + '_') if args.temperature != '' else ''}{safe_name(model)}{think}{'.pilot' if args.pilot else ''}.jsonl"
     else:
-        out_path = results_dir / f"{safe_name(model)}{tag}{'.pilot' if args.pilot else ''}.jsonl"
+        out_path = results_dir / f"{safe_name(model)}{tag}{'.fresh' if args.graph_set == 'fresh' else ''}{'.pilot' if args.pilot else ''}.jsonl"
     done = load_done(out_path)
     todo = [(sid, r) for r in range(1, repeats + 1) for sid in wanted if (sid, r) not in done
             and not (road and sid.startswith("probe_") and r > 1)]          # probes: one run each
