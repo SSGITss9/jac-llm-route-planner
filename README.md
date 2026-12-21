@@ -289,7 +289,8 @@ If you use this code or its results, please cite it (GitHub's "Cite this reposit
 }
 ```
 
-The DOI above always points to the latest version. To cite exactly v0.2.0, use
+The DOI above always points to the latest version. To cite exactly v0.3.0, use
+[10.5281/zenodo.25473237](https://doi.org/10.5281/zenodo.25473237); for v0.2.0,
 [10.5281/zenodo.25438367](https://doi.org/10.5281/zenodo.25438367); for v0.1.0,
 [10.5281/zenodo.24971313](https://doi.org/10.5281/zenodo.24971313).
 
